@@ -1,0 +1,53 @@
+/* Warm foil accents on the navy and ivory surfaces */
+body{--foil-edge:rgba(233,194,119,.34);--foil-mid:rgba(255,221,157,.72);--spot:rgba(74,133,219,.25)}
+body.light{--foil-edge:rgba(160,108,33,.35);--foil-mid:#bb883d;--spot:rgba(85,143,220,.18)}
+header{border-color:#e8c78440}
+.hero{position:relative;isolation:isolate}
+.hero .wrap{position:relative}
+.hero .grid{isolation:isolate}
+.phones:before,.phones:after{content:"";position:absolute;pointer-events:none;z-index:-1;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-19deg);width:113%;height:121%;border:1px solid var(--foil-edge);border-radius:50%;mask-image:linear-gradient(150deg,transparent 6%,#000 39%,#000 84%,transparent)}
+.phones:after{width:117%;height:125%;opacity:.52}
+.strip,#order{position:relative}
+.strip:before,.strip:after,#order:before{content:"";position:absolute;left:0;right:0;height:1px;top:0;background:linear-gradient(90deg,transparent 1%,var(--foil-edge) 17%,var(--foil-mid) 50%,var(--foil-edge) 83%,transparent 99%);pointer-events:none}
+.strip:after{top:auto;bottom:0;opacity:.5}
+#order:before{left:12%;right:12%}
+#collection article,#steps article,#examples article,#reply,.ft-display,.ft-projects button:not([aria-pressed=true]){border-color:var(--foil-edge)}
+#features,#rsvp .panel{--spot:rgba(74,133,219,.25);--foil-edge:rgba(233,194,119,.33)}
+#rsvp .panel{box-shadow:inset 0 0 0 1px var(--foil-edge),inset 0 0 0 6px #0a1d3830,inset 0 0 0 7px #f1ce881f}
+#questions details{border-color:var(--foil-edge)}
+#steps article,#examples article{position:relative}
+#steps article:before,#examples article:before{content:"";position:absolute;top:-1px;left:13%;width:74%;height:1px;background:linear-gradient(90deg,transparent,var(--foil-mid),transparent);pointer-events:none}
+#collection article,#steps article,#examples article{transition:border-color .35s,box-shadow .35s}
+#collection article:is(:hover,:focus-within),#steps article:hover,#examples article:is(:hover,:focus-within){border-color:var(--foil-mid);box-shadow:0 10px 26px #00000014}
+:is(article,.gold,.btn,.pick,.buy button,#reply,.ft-projects button,.ft-families button,summary){position:relative;isolation:isolate}
+
+@property --glint-x{syntax:"<length-percentage>";inherits:true;initial-value:50%}
+@property --glint-y{syntax:"<length-percentage>";inherits:true;initial-value:50%}
+article,#reply{--halo:200px}
+:is(.gold,.btn,.pick,.buy button,.ft-projects button,.ft-families button,summary){--halo:115px;--spot:rgba(74,133,219,.25)}
+:is(.gold,.buy .gold){--spot:rgba(152,206,255,.36);--halo:86px}
+a.btn:not(.demoLink){--spot:rgba(109,169,243,.33)}
+:is(article,.gold,.btn,.pick,.buy button,#reply,.ft-projects button,.ft-families button):after,summary:before{
+ content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;border-radius:inherit;
+ background:radial-gradient(circle var(--halo) at var(--glint-x,50%) var(--glint-y,50%),var(--spot),transparent 100%);
+ opacity:0;transition:opacity .3s ease
+}
+summary{border-radius:10px}
+:is(article,.gold,.btn,.pick,.buy button,#reply,.ft-projects button,.ft-families button):is(.lit,:focus-visible,:active):after,summary:is(.lit,:focus-visible,:active):before{opacity:1}
+:is(.gold,.btn,.pick,.buy button,.ft-projects button,.ft-families button):hover{filter:none}
+/* Ease the blue pool behind the pointer. Taps and keyboard focus stay prompt. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ :is(article,.gold,.btn,.pick,.buy button,#reply,.ft-projects button,.ft-families button).lit:where(:not(:active,:focus-visible)):hover::after,
+ summary.lit:where(:not(:active,:focus-visible)):hover::before{
+   transition:opacity .32s ease .12s, --glint-x .24s ease-out, --glint-y .24s ease-out
+ }
+}
+@media(max-width:950px){.phones:before{height:109%}.phones:after{height:113%}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.light) h1 em{background-image:linear-gradient(108deg,#f7daa0 0%,#daab58 24%,#ffeaac 43%,#fff6d9 49%,#ffdf93 55%,#daad56 76%,#f8dfa4 100%);background-size:245% 100%;animation:foilPass 2.4s .35s ease-in-out both}
+ .ft-step:not([hidden]) h3,details[open] p{animation:copyLift .46s cubic-bezier(.2,.7,.3,1) both}
+ .ft-step:not([hidden]) p{animation:copyLift .46s .07s cubic-bezier(.2,.7,.3,1) both}
+}
+@keyframes foilPass{from{background-position:100% 0}to{background-position:0% 0}}
+@keyframes copyLift{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.lit:after{transition:none;--glint-x:50%!important;--glint-y:50%!important}}

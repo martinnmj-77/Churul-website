@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Churul · ചുരുൾ | Wedding Invitations &amp; RSVPs in Kerala and India</title><meta name=description content="Churul creates digital wedding invitations and RSVPs for Kerala and Indian weddings. Preview your names in Malayalam or English."><link rel=stylesheet href="style.css"><link rel=icon href="mark.svg">
+<link rel="stylesheet" href="features.css">
+<link rel="stylesheet" href="finish.css">
+<body id=top>
+<header><a href="#top"><span class=brand aria-label="Churul"><span lang=ml>ചുരുൾ</span><span>CHURUL</span></span></a>
+<nav><a href="#designs">Designs</a><a href="#rsvp">RSVP</a><a href="#how">How it works</a><a href="#examples">Samples</a><a href="#faq">FAQ</a></nav>
+<button class="theme" type="button" role="switch" aria-label="Dark mode" aria-checked="true" onclick="this.setAttribute('aria-checked',String(!document.body.classList.toggle('light')))">
+<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.93 4.93 6.7 6.7M17.3 17.3l1.77 1.77M4.93 19.07 6.7 17.3M17.3 6.7l1.77-1.77"/></svg>
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14.1A9 9 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z"/></svg>
+</button><button class=login onclick="draft()">My preview</button><a class=gold href="#designs">Browse</a><button id=menu aria-label="Menu">☰</button></header>
+<main><div class=hero><div class=wrap>
+<div class=grid><div><div class=kicker>Kerala wedding invitations &amp; RSVPs</div>
+<h1>Your wedding,<em>opened like a film.</em></h1>
+<p>Send it on WhatsApp and know exactly how many are coming for sadya.</p>
+<div class=actions><a class=btn href="#designs">See designs from ₹1,999</a><a class="btn demoLink" href="#rsvp">Try the RSVP demo</a></div>
+<div class=checks><span>Free preview</span><span>Malayalam &amp; English</span><span>No app needed</span></div></div>
+<div class=phones><button class="phone left" onclick="play(2)" aria-label="Preview palace invitation"></button><button class="phone right" onclick="play(1)" aria-label="Preview Aaliya and Kabir"></button><button class="phone centre" aria-label="Preview Anna and Joseph" onclick="play(0)"></button><label>IVORY HEIRLOOM · SAMPLE</label></div>
+</div></div></div>
+<div class=strip><div>WhatsApp invitations　 ✦　 Opens in a browser　 ✦　 Rooted in Kerala　 ✦　 One link for all your events　 ✦　 Personal greetings　 ✦　 RSVP by event　 ✦　 </div></div>
+<section class=paper id=designs><div class=wrap><small>Our wedding projects</small><div class=titleRow><h2>Find your <em>invitation.</em></h2><b>Starts at ₹1,999</b></div>
+<p class=note>Watch a sample film or try your names on a still card.</p>
+<div id=collection></div></div></section>
+<section id=rsvp><div class="wrap panel"><div><img class="replyLetter" src="letter.webp" width="165" height="138" loading="lazy" alt=""><small>RSVP demo · Anna &amp; Joseph</small><h2>Who’s coming <em>to the sadya?</em></h2><p>Some guests will stay for lunch. Others can only make the reception. Count them separately, so you know how many banana leaves to set out.</p>
+<p class=note>Try it with sample details. No guest reply is sent or saved.</p><button type=button id=resetReply>Reset demo</button></div><div id="reply"><div id="rsvpIntro"><h3>Will you join us?</h3><p>18 January 2027 · Kottayam</p></div>
+<form id="demoForm" autocomplete="off" onsubmit="return false">
+<label>Your full name<input name="guest" maxlength="85" required placeholder="Full name" pattern=".*\S.*"></label>
+<label>Phone or email<input name="contact" type="text" maxlength="150" required autocapitalize="none" spellcheck="false" placeholder="Phone number or email address"></label><fieldset><legend>Will you be attending?</legend><div class="choices">
+<label><input type="radio" name="reply" value="yes" required>With joy</label>
+<label><input type="radio" name="reply" value="no">Sadly, no</label>
+</div></fieldset>
+<p id="detailsHint">Choose “With joy” to add guests, events and dietary needs.</p><div id="attending" hidden>
+<label>Number of guests, including you and children<input type="number" inputmode="numeric" name="count" value="1" min="1" max="99" required></label>
+<fieldset><legend>Which events will your group attend?</legend><div class="choices" id="attendEvents"></div></fieldset>
+<label>Dietary needs or allergies <span>(optional)</span><input name="food" maxlength="240"></label>
+</div>
+<label>A note for the couple <span>(optional)</span><textarea name="message" rows="3" maxlength="480"></textarea></label>
+<button class="gold" type="submit">Review RSVP</button><p class="privacy">Demo only. Review your reply before confirming.</p>
+</form>
+<div id="review" tabindex="-1" hidden>
+<h3 id="replyTitle">Check your RSVP</h3>
+<p id="replyText"></p><p id="feedback" role="status"></p>
+<button class="gold" id="confirmReply">Confirm RSVP</button>
+<div class="actions"><button id="edit" class="textlink">Edit RSVP</button><button id="withdraw" hidden class="textlink">Withdraw RSVP</button></div></div>
+</div></div></section>
+<div id="features" role="region" aria-labelledby="featureTitle">
+ <div class="wrap ft-intro"><small>Inside Churul</small><h2 id="featureTitle">From the first look <em>to the final count.</em></h2></div>
+ <div class="ft-track">
+  <div class="wrap ft-stage">
+   <div class="ft-display">
+    <div class="ft-device">
+     <div class="ft-screen"></div>
+    </div>
+    <div class="ft-caption">SAMPLE INVITATION</div>
+   </div>
+   <div class="ft-right">
+    <div class="ft-nav" aria-label="Feature previews">
+     <button aria-pressed="true">Opening</button><button aria-pressed="false">Dashboard</button><button aria-pressed="false">WhatsApp</button><button aria-pressed="false">RSVPs</button>
+    </div>
+    <div class="ft-step">
+     <h3>A welcome in <em>motion.</em></h3>
+     <p>Watch Anna and Joseph’s ivory lace part to reveal their church in Kottayam, or follow one of our couples through Udaipur.</p>
+     <div class="ft-projects"></div>
+    </div>
+    <div class="ft-step" hidden>
+     <h3>Your invitation <em>dashboard.</em></h3>
+     <p>Try editing Anna and Joseph’s invitation. Your changes appear on the card and in the WhatsApp sample.</p>
+     <div class="ft-fields"><label>First name<input maxlength="16" value="Anna"></label><label>Partner’s name<input maxlength="16" value="Joseph"></label><label>Wedding venue<input maxlength="42" value="St. Mary’s Church, Kottayam"></label></div>
+     <button class="ft-reset" type="button">Reset names and venue</button>
+    </div>
+    <div class="ft-step" hidden>
+     <h3>A message <em>for each family.</em></h3>
+     <p>Choose a household to preview its greeting and the celebrations included in its invitation.</p>
+     <div class="ft-families"><button aria-pressed="true">Mary &amp; family</button><button aria-pressed="false">Thomas &amp; family</button></div>
+     <div class="ft-note">WhatsApp mockup only. No message is sent.</div>
+    </div>
+    <div class="ft-step" hidden>
+     <h3>Every meal <em>accounted for.</em></h3>
+     <p>See how a single family’s reply changes the headcount for each event. The numbers below are sample totals.</p>
+     <div class="ft-bars"></div>
+     <div class="ft-note">Adjust the family’s reply on the phone. Changes stay in this demo.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+<section class=paper id=how><div class=wrap><small>How it works</small><h2>From first look <em>to guest list.</em></h2><div class=cards id=steps>
+<article>01<h3>Choose</h3><p>Pick a design and open its sample invitation.</p></article>
+<article>02<h3>Personalise</h3><p>Preview your names, date and venue in English or Malayalam.</p></article>
+<article>03<h3>Order</h3><p>Send your preferred design on WhatsApp. Confirm the events and final price with Churul.</p></article>
+<article>04<h3>Invite</h3><p>Share your finished invitation and track replies for each celebration.</p></article>
+</div></div></section>
+<section id=examples><div class=wrap><small>Sample wording · Churul projects</small><h2>In your family’s <em>own words.</em></h2><div class=cards>
+<article><small>Kottayam · 17–18 Jan 2027</small><h3>Anna &amp; Joseph</h3><p lang=ml>ഞങ്ങളുടെ മധുരംവെപ്പിനും വിവാഹത്തിനും നിങ്ങളെ സ്നേഹപൂർവം ക്ഷണിക്കുന്നു.</p><p>Join us for Madhuram Veppu and our wedding at St. Mary’s Church, Kottayam.</p><button class=gold onclick="play(0)">Open Ivory Heirloom</button></article>
+<article><small>Udaipur · 13–14 Feb 2027</small><h3>Aaliya &amp; Kabir</h3><p>With our families, we invite you to join us for Mehndi and Nikah in Udaipur. Follow the garden road to our celebrations.</p><button class=gold onclick="play(1)">Open the Nikah drive</button></article>
+<article><small>Udaipur · 13–14 Feb 2027</small><h3>Aarohi &amp; Kabir</h3><p>Join us for an evening of sangeet and a wedding by Lake Pichola. Take a drive with us through the gardens of Udaipur.</p><button class=gold onclick="play(3)">Open the garden drive</button></article>
+</div></div></section>
+<section class=paper id=faq><div class=wrap><small>Questions</small><h2>Before you <em>send it.</em></h2><a class=gold href="https://wa.me/919074805151" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a><div id=questions>
+<details><summary>How much does an invitation cost?</summary><p>Invitations start at ₹1,999. Send your design and event details to Churul on WhatsApp for a final quote.</p></details>
+<details><summary>Can I use Malayalam?</summary><p>Yes. Open a design, choose “Try your names”, then select മലയാളം and type your names and venue in Malayalam.</p></details>
+<details><summary>Can guests reply for individual events?</summary><p>Yes. Each household can give a different guest count for each event. Try the <a href="#rsvp">RSVP demo</a> above.</p></details>
+<details><summary>Do guests need to install an app?</summary><p>No. Guests can open the invitation link in their phone browser.</p></details>
+<details id=privacy><summary>How do you handle my details?</summary><p>This page keeps your latest personalised preview in this browser until you delete it or clear site data. The sample RSVP is temporary. Ordering opens WhatsApp with a draft containing your chosen design. You decide what to send. WhatsApp handles that conversation under its own privacy policy.</p></details>
+</div></div></section>
+<section id=order><span class=brand aria-label="Churul"><span lang=ml>ചുരുൾ</span><span>CHURUL</span></span><h2>Ready to <em>invite everyone?</em></h2><p>Wedding invitations from ₹1,999</p><a class=gold href="https://wa.me/919074805151?text=Hello%20Churul%2C%20I%20would%20like%20to%20order%20a%20wedding%20invitation." target="_blank" rel="noopener noreferrer">Order on WhatsApp</a></section>
+</main><footer><div class="wrap columns"><div><span class=brand aria-label="Churul"><span lang=ml>ചുരുൾ</span><span>CHURUL</span></span><p>Wedding invitations and RSVPs for Kerala and India.</p></div><div>Explore<a href="#designs">Designs</a><a href="#rsvp">RSVP demo</a><a href="#how">How it works</a></div><div>Samples<button onclick="play(0)">Ivory Heirloom</button><button onclick="play(1)">Nikah Drive</button><button onclick="play(2)">Palace by the Lake</button></div><div>Help<a href="#faq">FAQ</a><a href="#privacy" onclick="document.getElementById('privacy').open=true">Privacy</a><button onclick="draft()">My preview</button></div><div>WhatsApp<a href="https://wa.me/919074805151" target="_blank" rel="noopener noreferrer">+91 90748 05151</a></div></div><a href="#top">Back to top　↑</a><div>© 2026 Churul</div><div class=word lang=ml aria-hidden=true>ചുരുൾ</div></footer>
+<dialog><button aria-label="Close" onclick="modal.close()" class=x>×</button><div id=content></div></dialog><script src="app.js"></script><script src="features.js"></script><script src="finish.js"></script></body></html>
