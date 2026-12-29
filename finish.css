@@ -1,6 +1,6 @@
 /* Warm foil accents on the navy and ivory surfaces */
-body{--foil-edge:rgba(233,194,119,.34);--foil-mid:rgba(255,221,157,.72);--spot:rgba(74,133,219,.25)}
-body.light{--foil-edge:rgba(160,108,33,.35);--foil-mid:#bb883d;--spot:rgba(85,143,220,.18)}
+body{--foil-edge:rgba(233,194,119,.34);--foil-mid:rgba(255,221,157,.72)}
+body.light{--foil-edge:rgba(160,108,33,.35);--foil-mid:#bb883d}
 header{border-color:#e8c78440}
 .hero{position:relative;isolation:isolate}
 .hero .wrap{position:relative}
@@ -12,7 +12,7 @@ header{border-color:#e8c78440}
 .strip:after{top:auto;bottom:0;opacity:.5}
 #order:before{left:12%;right:12%}
 #collection article,#steps article,#examples article,#reply,.ft-display,.ft-projects button:not([aria-pressed=true]){border-color:var(--foil-edge)}
-#features,#rsvp .panel{--spot:rgba(74,133,219,.25);--foil-edge:rgba(233,194,119,.33)}
+#features,#rsvp .panel{--foil-edge:rgba(233,194,119,.33)}
 #rsvp .panel{box-shadow:inset 0 0 0 1px var(--foil-edge),inset 0 0 0 6px #0a1d3830,inset 0 0 0 7px #f1ce881f}
 #questions details{border-color:var(--foil-edge)}
 #steps article,#examples article{position:relative}
@@ -21,27 +21,30 @@ header{border-color:#e8c78440}
 #collection article:is(:hover,:focus-within),#steps article:hover,#examples article:is(:hover,:focus-within){border-color:var(--foil-mid);box-shadow:0 10px 26px #00000014}
 :is(article,.gold,.btn,.pick,.buy button,#reply,.ft-projects button,.ft-families button,summary){position:relative;isolation:isolate}
 
-@property --glint-x{syntax:"<length-percentage>";inherits:true;initial-value:50%}
-@property --glint-y{syntax:"<length-percentage>";inherits:true;initial-value:50%}
-article,#reply{--halo:200px}
-:is(.gold,.btn,.pick,.buy button,.ft-projects button,.ft-families button,summary){--halo:115px;--spot:rgba(74,133,219,.25)}
-:is(.gold,.buy .gold){--spot:rgba(152,206,255,.36);--halo:86px}
-a.btn:not(.demoLink){--spot:rgba(109,169,243,.33)}
-:is(article,.gold,.btn,.pick,.buy button,#reply,.ft-projects button,.ft-families button):after,summary:before{
- content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;border-radius:inherit;
- background:radial-gradient(circle var(--halo) at var(--glint-x,50%) var(--glint-y,50%),var(--spot),transparent 100%);
- opacity:0;transition:opacity .3s ease
-}
 summary{border-radius:10px}
-:is(article,.gold,.btn,.pick,.buy button,#reply,.ft-projects button,.ft-families button):is(.lit,:focus-visible,:active):after,summary:is(.lit,:focus-visible,:active):before{opacity:1}
 :is(.gold,.btn,.pick,.buy button,.ft-projects button,.ft-families button):hover{filter:none}
-/* Ease the blue pool behind the pointer. Taps and keyboard focus stay prompt. */
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- :is(article,.gold,.btn,.pick,.buy button,#reply,.ft-projects button,.ft-families button).lit:where(:not(:active,:focus-visible)):hover::after,
- summary.lit:where(:not(:active,:focus-visible)):hover::before{
-   transition:opacity .32s ease .12s, --glint-x .24s ease-out, --glint-y .24s ease-out
- }
+
+/* A neutral overlay lifts each underlying hue. The soft shadow gives
+   near-white paper and buttons definition without tinting them blue. */
+.flow-light,.flow-shade{
+ position:fixed;top:0;left:0;width:420px;height:330px;pointer-events:none;
+ z-index:10000;opacity:0;transition:opacity .3s ease-out;
 }
+.flow-light{
+ mix-blend-mode:overlay;
+ background:
+  radial-gradient(ellipse 32% 36% at 58% 44%,#fff7,transparent),
+  radial-gradient(ellipse 35% 27% at 37% 52%,#fff6,transparent),
+  radial-gradient(ellipse 23% 26% at 53% 66%,#fff3,transparent);
+}
+.flow-shade{
+ mix-blend-mode:multiply;
+ background:radial-gradient(ellipse 34% 25% at 42% 64%,#00000012,transparent),
+            radial-gradient(ellipse 24% 27% at 65% 38%,#0000000b,transparent);
+}
+.flow-on{opacity:1;transition:opacity .32s ease .12s}
+.flow-press{opacity:1;transition-duration:.06s}
+@media(forced-colors:active),(prefers-reduced-motion:reduce){.flow-light,.flow-shade{display:none}}
 @media(max-width:950px){.phones:before{height:109%}.phones:after{height:113%}}
 @media(prefers-reduced-motion:no-preference){
  body:not(.light) h1 em{background-image:linear-gradient(108deg,#f7daa0 0%,#daab58 24%,#ffeaac 43%,#fff6d9 49%,#ffdf93 55%,#daad56 76%,#f8dfa4 100%);background-size:245% 100%;animation:foilPass 2.4s .35s ease-in-out both}
@@ -50,4 +53,3 @@ summary{border-radius:10px}
 }
 @keyframes foilPass{from{background-position:100% 0}to{background-position:0% 0}}
 @keyframes copyLift{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.lit:after{transition:none;--glint-x:50%!important;--glint-y:50%!important}}
