@@ -22,7 +22,7 @@ $('.right').innerHTML=scene(1)
 $('#collection').innerHTML=projects.slice(0,3).map(([key,name,a,b,date,city,copy],i)=>`<article><button class=filmTile onclick="play(${i})" aria-label="Play ${name}">${scene(i,'tile')}<span>▶　Sample film</span></button><div class=tileText><small>${city} · ${a} &amp; ${b}</small><h3>${name}</h3><p>${copy}</p><div class=buy><button onclick="edit(${i})">Try your names</button><button class=gold onclick="play(${i})">Watch film</button></div></div></article>`).join('')
 function order(i){
  const msg='Hello Churul, I’d like to order the '+projects[i][1]+' wedding invitation. Could you confirm availability and pricing?'
- return `<a class=gold rel="noopener noreferrer" target="_blank" href="https://wa.me/919074805151?text=${encodeURIComponent(msg)}">Order on WhatsApp</a>`
+ return `<a data-order="${i}" class=gold rel="noopener noreferrer" target="_blank" href="https://wa.me/919074805151?text=${encodeURIComponent(msg)}">Order on WhatsApp</a>`
 }
 function play(i){
  const [key,name]=projects[i]

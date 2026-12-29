@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Orders · Churul</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/admin/admin.css"></head>
+<body><main>
+<div class="top"><a href="/" class="brand" aria-label="Churul"><span lang="ml">ചുരുൾ</span><span>CHURUL</span></a><button hidden id="logout">Sign out</button></div>
+<div id="login"><small>PRIVATE ACCESS</small><h1>Order desk</h1>
+<form id="signin"><label>Admin email<input type="email" name="email" required autocomplete="username"></label>
+<label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+<button class="gold" disabled>Sign in</button></form></div>
+<p id="message" role="status">Connecting…</p>
+<div id="desk" hidden><div class="top"><h1>Enquiries</h1><button class="gold" id="download">Export CSV</button></div>
+<div id="summary"></div>
+<div class="filters"><input type="search" aria-label="Search enquiries" placeholder="Search names, number, venue or ID" id="search"><select id="filter" aria-label="Status filter"><option value="">All statuses</option></select><button id="refresh">Refresh</button></div>
+<div id="rows"></div></div></main><script src="/admin/admin.js"></script></body></html>
