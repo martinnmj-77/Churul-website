@@ -1,4 +1,6 @@
 ;(()=>{
+const kerala=new URLSearchParams(location.search).get('sample')!=='nikah'
+const {all,count,sum,n,yes,waiting,declined,rate,celebrations}=guestSample(kerala)
 const root=document.getElementById('guestPreview').attachShadow({mode:'open'})
 root.innerHTML=`<style>
 *{box-sizing:border-box}:host{display:block;isolation:isolate;text-align:left;color-scheme:light;margin:0;background:#f7f6f2;color:#112846;font:500 14px/1.5 Man,sans-serif;--muted:#637185;--line:#e5e5df;--gold:#f3d697}
@@ -41,34 +43,23 @@ dialog{width:min(430px,94vw);padding:26px;color:#112846}dialog::backdrop{backgro
 @media(max-width:360px){.hero h3{font-size:28px}.hero p{font-size:10px}.hero .pal{right:-7%}.filters select{font-size:11px}.title p{font-size:10px}.cards{gap:5px}.cards h2{font-size:12px}.name{font-size:12px}td,th{padding-inline:3px}.foot{flex-wrap:wrap}}
 </style>
 <header><div class=wrap><nav><div class=brand>CHURUL</div><small>Client preview · Sample data</small></nav>
-<div class=hero><div class=eyebrow>RSVP dashboard</div><h3>Aaliya <i>&amp;</i> Kabir</h3><p>13–14 February 2027　 ·　 Udaipur</p>
-<img class=tree loading="lazy" src="guest-demo/palm.webp" alt=""><img class=leaf loading="lazy" src="guest-demo/palm.webp" alt=""><img class=pal loading="lazy" src="guest-demo/hotel.webp" alt=""><img class=wall loading="lazy" src="guest-demo/pink.webp" alt=""><img class=arch loading="lazy" src="guest-demo/dome.webp" alt=""></div></div></header>
+<div class=hero><div class=eyebrow>RSVP dashboard</div><h3>${kerala?'Anna <i>&amp;</i> Joseph':'Aaliya <i>&amp;</i> Kabir'}</h3><p>${kerala?'17–18 January 2027 · Kottayam':'13–14 February 2027 · Udaipur'}</p>
+<img class=tree loading="lazy" src="/guest-demo/palm.webp" alt=""><img class=leaf loading="lazy" src="/guest-demo/palm.webp" alt=""><img class=pal loading="lazy" src="/guest-demo/hotel.webp" alt=""><img class=wall loading="lazy" src="/guest-demo/pink.webp" alt=""><img class=arch loading="lazy" src="/guest-demo/dome.webp" alt=""></div></div></header>
 <div class="dashboardBody"><div class=cards id=cards></div>
 <div class=list><div class=title><div><h2>Guest list</h2><p>One row per invited household</p></div><button class=export id=csv>↓　Export CSV</button></div>
-<div class=filters><input id=q type=search placeholder="Search by guest name" aria-label="Guest name"><select id=statusFilter aria-label="Response"><option value="">All replies</option><option>Attending</option><option>Pending</option><option>Declined</option></select><select id=eventFilter aria-label="Celebration"><option value="">All events</option><option>Mehndi</option><option>Nikah</option></select><select id=stayFilter aria-label="Stay"><option value="">All stays</option><option>Stay needed</option><option>Own stay</option></select></div>
+<div class=filters><input id=q type=search placeholder="Search by guest name" aria-label="Guest name"><select id=statusFilter aria-label="Response"><option value="">All replies</option><option>Attending</option><option>Pending</option><option>Declined</option></select><select id=eventFilter aria-label="Celebration"><option value="">All events</option>${celebrations.map(e=>'<option>'+e+'</option>').join('')}</select><select id=stayFilter aria-label="Stay"><option value="">All stays</option><option>Stay needed</option><option>Own stay</option></select></div>
 <table><thead><tr><th>Guest</th><th>Response</th><th>Guests</th><th>Events</th><th>Stay</th><th></th></tr></thead><tbody id=rows></tbody></table>
 <div class=foot><span id=total></span><div><button id=prev>Previous</button><button id=next>Next</button></div></div></div>
 </div><dialog id=info></dialog>
 `
 
+const other=document.getElementById('other')
+other.href=kerala?'?sample=nikah':'./'
+other.textContent=kerala?'View Aaliya & Kabir’s sample':'View Anna & Joseph’s sample'
 const $=id=>root.getElementById(id)
-const first='Sara Zain Maryam Fahad Riya Arjun Amina Noor Ishan Leena Ali Fatima Farah Imran Zoya Adil Sana Omar Zara Aysha Maya Hiba Sameer Nadia'.split(' ')
-const last='Rahman Khan Ali Siddiqui Mehta Kapoor Mirza Ahmed Shah Nair Malik Hussain'.split(' ')
-const all=Array.from({length:48},(_,i)=>{
- const name=first[i%24]+' '+last[(i+Math.floor(i/24)*5)%12]
- const state=i%4===1?'Pending':i%8===4?'Declined':'Attending',yes=state==='Attending'
- const n=yes?[3,2,4,2,1,3,2,1,4,2,1][i%11]:0
- const events=yes?(i%5===2?'Nikah':i%7===3?'Mehndi':'Mehndi, Nikah'):''
- const stay=yes?(i%3===0?'Stay needed':'Own stay'):''
- const arrival=yes?(events==='Nikah'?'14 Feb':i%3===0?'12 Feb':'13 Feb'):''
- const meal=yes?(i%3===0?'Vegetarian':'Non-vegetarian'):''
- return {name,state,n,events,stay,arrival,meal}
-})
-const count=s=>all.filter(x=>x.state===s).length,sum=f=>all.reduce((a,r)=>a+(f(r)?r.n:0),0)
-const n=sum(()=>true),yes=count('Attending'),waiting=count('Pending'),declined=count('Declined'),rate=Math.round(100*(1-waiting/all.length))
 const meter=event=>'<div class=meter>'+event+'<b>'+sum(x=>x.events.includes(event))+'</b></div><div class=track><div style="width:'+100*sum(x=>x.events.includes(event))/n+'%"></div></div>'
 $('cards').innerHTML=`<article><h2>Household replies</h2><div class=row><div class=ring style="background:conic-gradient(#21836c ${yes/48*100}%,#edbe69 0 ${(yes+waiting)/48*100}%,#ce7883 0)"><b>${rate}%<small>replied</small></b></div><div class=legend>${['Attending','Pending','Declined'].map((s,i)=>'<div><span style="background:'+['#21836c','#edbe69','#ce7883'][i]+'"></span>'+s+'<b>'+count(s)+'</b></div>').join('')}</div></div></article>
-<article><h2>${n} confirmed guests</h2>${meter('Mehndi')}${meter('Nikah')}</article>
+<article><h2>${n} confirmed guests</h2>${celebrations.map(meter).join('')}</article>
 <article><h2>Guest arrangements</h2><div class=stat>Need a stay<b>${sum(x=>x.stay==='Stay needed')}</b></div><div class=stat>Vegetarian<b>${sum(x=>x.meal==='Vegetarian')}</b></div><div class=stat>Non-veg<b>${sum(x=>x.meal==='Non-vegetarian')}</b></div></article>`
 let page=0
 function matches(){return all.filter(x=>x.name.toLowerCase().includes($('q').value.toLowerCase().trim())&&(!$('statusFilter').value||x.state===$('statusFilter').value)&&x.events.includes($('eventFilter').value)&&(!$('stayFilter').value||x.stay===$('stayFilter').value))}
@@ -91,7 +82,7 @@ for(const id of ['q','statusFilter','eventFilter','stayFilter'])$(id).oninput=()
 $('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()}
 $('csv').onclick=()=>{
  const body=['Name,Response,Guests,Events,Stay,Arrival,Meal',...matches().map(x=>Object.values(x).map(v=>'"'+v+'"').join(','))].join('\r\n')
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/csv'}));a.download='Aaliya-Kabir-sample.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/csv'}));a.download=kerala?'Anna-Joseph-sample.csv':'Aaliya-Kabir-sample.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 render()
 

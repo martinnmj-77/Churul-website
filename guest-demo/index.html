@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RSVP dashboard demo · Churul</title>
+<link rel="icon" href="/mark.svg">
+<style>
+@font-face{font-family:Man;src:url(/man.woff2);font-weight:200 800;font-display:swap}
+@font-face{font-family:Ser;src:url(/ser.woff2);font-display:swap}
+@font-face{font-family:Ser;font-style:italic;src:url(/ital.woff2);font-display:swap}
+body{background:#071632;margin:0 auto 28px;width:min(1180px,96%);font:600 14px Man,sans-serif}
+nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 1%}
+a{color:#f5da9d;text-decoration:none}a:hover{text-decoration:underline}
+@media(max-width:520px){nav{font-size:12px}}
+</style></head>
+<body><nav aria-label="Demo navigation"><a href="/#dashboard">← Back to Churul</a><a id="other"></a></nav>
+<main id="guestPreview" aria-label="Sample RSVP dashboard"></main>
+<script src="/guest-demo/sample.js"></script><script src="/guest-demo/dashboard.js"></script>
+</body></html>
