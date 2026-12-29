@@ -62,7 +62,7 @@ function clearPreview(){try{localStorage.removeItem('churul-preview');localStora
 const form=$('#rsvp form'), review=$('#review'), attending=$('#attending'), boxes=[];
 const confirmReply=$('#confirmReply'),edit=$('#edit'),feedback=$('#feedback'),withdraw=$('#withdraw');
 const fields=form.elements, size=fields.count, contact=fields.contact
-const rows=['Wedding','Sadya','Reception'].map(name=>{
+const rows=['Wedding','Sadhya','Reception'].map(name=>{
  const row=document.createElement('div')
  row.innerHTML=`<label><input type="checkbox" name="fest" value="${name}" checked>${name}</label>
  <input type="number" inputmode="numeric" aria-label="Guests for ${name}" min="1" max="99" value="1" required>`

@@ -8,9 +8,9 @@
  const values=()=>fields.map(f=>f.value.trim()||f.defaultValue)
  const press=(buttons,index)=>buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===index)))
  const samples=[0,1,2]
- const families=[['Mary','Wedding · Sadya · Reception','We’ll join you for the wedding and lunch!'],['Thomas','Reception','Looking forward to the evening!']]
+ const families=[['Mary','Wedding · Sadhya · Reception','We’ll join you for the wedding and lunch!'],['Thomas','Reception','Looking forward to the evening!']]
  const counts=[2,2,0], base=[146,132,186]
- const events=['Wedding','Sadya','Reception']
+ const events=['Wedding','Sadhya','Reception']
  const setCaption=text=>one('.ft-caption').textContent=text
  one('.ft-projects').innerHTML=samples.map(i=>`<button aria-pressed="${i===0}"><img loading="lazy" src="${projects[i][0]}.webp" alt=""><span>${projects[i][2]} &amp; ${projects[i][3]}<small>${projects[i][1]}</small></span><i aria-hidden="true">▶</i></button>`).join('')
  const cards=all('.ft-projects button')
