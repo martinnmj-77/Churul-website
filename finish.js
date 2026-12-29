@@ -1,20 +1,21 @@
 ;(()=>{
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- // Share one pair of non-interactive layers across the page and modal.
- const layers=['flow-light','flow-shade'].map(name=>{
-   const el=document.createElement('div')
-   el.className=name
-   el.setAttribute('aria-hidden','true')
-   return el
- })
- document.body.append(...layers)
- let frame=0,active=false,x=0,y=0,tx=0,ty=0,scale=1,size=1,prev=0
+ const surfaces='.hero,.strip,main>section,#features,.ft-display,#rsvp .panel,#reply,article,footer,header,dialog'
+ const pools=new Map()
+ for(const surface of document.querySelectorAll(surfaces)){
+   const pool=document.createElement('churul-glow')
+   pool.setAttribute('aria-hidden','true')
+   surface.append(pool)
+   pools.set(surface,pool)
+ }
+ let pool=null
+ let frame=0,x=0,y=0,tx=0,ty=0,scale=1,size=1,prev=0
  let trailX=0,trailY=0
  function clear(){
    cancelAnimationFrame(frame)
-   active=false
    frame=0
-   layers.forEach(el=>el.classList.remove('flow-on','flow-press'))
+   pool?.classList.remove('flow-on','flow-press')
+   pool=null
  }
  function draw(now){
    frame=0
@@ -34,8 +35,9 @@
    const a=scale*(1+stretch*(u*u-.36*v*v))
    const d=scale*(1+stretch*(v*v-.36*u*u))
    const b=scale*stretch*1.36*u*v
-   const transform='translate3d('+(x-210)+'px,'+(y-165)+'px,0) matrix('+[a,b,b,d,0,0]+') rotate(-13deg)'
-   for(const el of layers)el.style.transform=transform
+   const rect=pool.getBoundingClientRect()
+   const transform='translate3d('+(x-rect.left-245)+'px,'+(y-rect.top-192.5)+'px,0) matrix('+[a,b,b,d,0,0]+') rotate(-13deg)'
+   pool.style.setProperty('--pool-transform',transform)
    if(len>.2||Math.abs(tx-x)+Math.abs(ty-y)>.2||Math.abs(scale-size)>.002)
      frame=requestAnimationFrame(draw)
  }
@@ -43,20 +45,18 @@
    if(reduced.matches||!e.isPrimary)return
    const touch=e.pointerType==='touch'
    if(touch&&e.type==='pointermove')return
-   const host=e.target.closest('dialog[open]')||document.body
-   const compact=e.target.closest('a,button,input,textarea,select,label,summary,[role="button"]')
-   size=(compact?.matches('summary') ? .8 : compact ? .58 : 1)*Math.min(1,innerWidth/540)
+   const next=pools.get(e.target.closest(surfaces))
+   if(!next){clear();return}
+   size=Math.min(1,innerWidth/540)
    tx=e.clientX
    ty=e.clientY
-   if(!active||layers[0].parentNode!==host){
-     if(layers[0].parentNode!==host)host.append(...layers)
+   if(pool!==next){
+     clear()
+     pool=next
      x=tx;y=ty;scale=size;trailX=trailY=0
-     active=true
    }
-   for(const el of layers){
-     el.classList.toggle('flow-press',touch)
-     el.classList.toggle('flow-on',!touch)
-   }
+   pool.classList.toggle('flow-press',touch)
+   pool.classList.toggle('flow-on',!touch)
    if(!frame){
      prev=performance.now()-16
      frame=requestAnimationFrame(draw)

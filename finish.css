@@ -24,27 +24,30 @@ header{border-color:#e8c78440}
 summary{border-radius:10px}
 :is(.gold,.btn,.pick,.buy button,.ft-projects button,.ft-families button):hover{filter:none}
 
-/* A neutral overlay lifts each underlying hue. The soft shadow gives
-   near-white paper and buttons definition without tinting them blue. */
-.flow-light,.flow-shade{
- position:fixed;top:0;left:0;width:420px;height:330px;pointer-events:none;
- z-index:10000;opacity:0;transition:opacity .3s ease-out;
+/* Each surface paints its own clipped light behind the content. */
+:where(.hero,.strip,main>section,#features,.ft-display,#rsvp .panel,#reply,article,footer,header,dialog){
+ isolation:isolate;
+ --pool:86 153 247;
+ --strength:.21;
 }
-.flow-light{
- mix-blend-mode:overlay;
+:where(main>section,#features,#rsvp .panel,footer){position:relative}
+.light :is(.hero,.strip,main>section,article),dialog{--pool:176 135 73;--strength:.13}
+#features,#rsvp .panel,#reply,.ft-display,header,footer{--pool:86 153 247;--strength:.21}
+churul-glow{
+ display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden;
+ z-index:-1;border-radius:inherit;
+}
+churul-glow::before{
+ content:"";position:absolute;top:0;left:0;width:490px;height:385px;
+ transform:var(--pool-transform);opacity:0;transition:opacity .3s ease-out;
  background:
-  radial-gradient(ellipse 32% 36% at 58% 44%,#fff7,transparent),
-  radial-gradient(ellipse 35% 27% at 37% 52%,#fff6,transparent),
-  radial-gradient(ellipse 23% 26% at 53% 66%,#fff3,transparent);
+  radial-gradient(ellipse 32% 36% at 58% 44%,rgb(var(--pool) / .72),transparent),
+  radial-gradient(ellipse 35% 27% at 37% 52%,rgb(var(--pool) / .68),transparent),
+  radial-gradient(ellipse 23% 26% at 53% 66%,rgb(var(--pool) / .38),transparent);
 }
-.flow-shade{
- mix-blend-mode:multiply;
- background:radial-gradient(ellipse 34% 25% at 42% 64%,#00000012,transparent),
-            radial-gradient(ellipse 24% 27% at 65% 38%,#0000000b,transparent);
-}
-.flow-on{opacity:1;transition:opacity .32s ease .12s}
-.flow-press{opacity:1;transition-duration:.06s}
-@media(forced-colors:active),(prefers-reduced-motion:reduce){.flow-light,.flow-shade{display:none}}
+churul-glow.flow-on::before{opacity:var(--strength);transition:opacity .32s ease .12s}
+churul-glow.flow-press::before{opacity:var(--strength);transition-duration:.06s}
+@media(forced-colors:active),(prefers-reduced-motion:reduce){churul-glow{display:none}}
 @media(max-width:950px){.phones:before{height:109%}.phones:after{height:113%}}
 @media(prefers-reduced-motion:no-preference){
  body:not(.light) h1 em{background-image:linear-gradient(108deg,#f7daa0 0%,#daab58 24%,#ffeaac 43%,#fff6d9 49%,#ffdf93 55%,#daad56 76%,#f8dfa4 100%);background-size:245% 100%;animation:foilPass 2.4s .35s ease-in-out both}
