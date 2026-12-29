@@ -7,7 +7,7 @@ const projects=[
 ]
 $('#menu').onclick=()=>$('header').classList.toggle('open')
 $('header').addEventListener('click',e=>{if(e.target.closest('a'))$('header').classList.remove('open')})
-$('.strip div').textContent=$('.strip div').textContent.repeat(4)
+if($('.strip div'))$('.strip div').textContent=$('.strip div').textContent.repeat(4)
 function show(html){content.innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0}
 modal.onclose=()=>content.replaceChildren()
 modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()}
@@ -16,14 +16,18 @@ function scene(i,mode='poster'){
  const text=i===0||i===2
  return `<div class="scene ${key} ${mode}"><img ${mode==='tile'?'loading=lazy':''} src="${key}.webp" alt="">${mode==='screen'?'<video muted playsinline autoplay preload="none" src="'+key+'.mp4"></video>':''}${text?'<div class=letter><span>THE WEDDING OF</span><strong>'+a+'<i>&amp;</i>'+b+'</strong><b>'+date+'</b>'+city+'</div>':''}</div>`
 }
+const inviteURLs=["https://ivory-heirloom-kerala.huedlife-6309.chatgpt.site","https://udaipur-nikah-garden-27.huedlife-6309.chatgpt.site","https://aarohi-kabir-gulbagh-2027.huedlife-6309.chatgpt.site"]
+const designPages=["/templates/ivory-heirloom/","/templates/nikah-drive/","/templates/palace-by-the-lake/"]
+if($('#collection')){
 $('.centre').innerHTML=scene(0)
 $('.left').innerHTML='<img src="seal.webp" alt="">'
 $('.right').innerHTML=scene(1)
-const inviteURLs=["https://ivory-heirloom-kerala.huedlife-6309.chatgpt.site","https://udaipur-nikah-garden-27.huedlife-6309.chatgpt.site","https://aarohi-kabir-gulbagh-2027.huedlife-6309.chatgpt.site"]
-function openInvite(i){
- return `<a class="gold fullInvite" target="_blank" rel="noopener noreferrer" href="${inviteURLs[i]}" aria-label="Open ${projects[i][1]} invitation in a new tab">Open invitation <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>`
+
 }
-$('#collection').innerHTML=projects.slice(0,3).map(([key,name,a,b,date,city,copy],i)=>`<article><button class=filmTile onclick="play(${i})" aria-label="Play ${name}">${scene(i,'tile')}<span>▶　Sample film</span></button><div class=tileText><small>${city} · ${a} &amp; ${b}</small><h3>${name}</h3><p>${copy}</p><div class=buy><button onclick="edit(${i})">Try your names</button>${openInvite(i)}</div></div></article>`).join('')
+function openInvite(i){
+ return `<a class="gold fullInvite" href="${designPages[i]}" aria-label="Open ${projects[i][1]} invitation">Open invitation <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>`
+}
+if($('#collection'))$('#collection').innerHTML=projects.slice(0,3).map(([key,name,a,b,date,city,copy],i)=>`<article><a class=filmTile href="${designPages[i]}" aria-label="View ${name}">${scene(i,'tile')}<span>View design</span></a><div class=tileText><small>${city} · ${a} &amp; ${b}</small><h3><a href="${designPages[i]}">${name}</a></h3><p>${copy}</p><div class=buy><button onclick="edit(${i})">Try your names</button>${openInvite(i)}</div></div></article>`).join('')
 function order(i){
  const msg='Hello Churul, I’d like to order the '+projects[i][1]+' wedding invitation. Could you confirm availability and pricing?'
  return `<a data-order="${i}" class=gold rel="noopener noreferrer" target="_blank" href="https://wa.me/919074805151?text=${encodeURIComponent(msg)}">Order on WhatsApp</a>`
@@ -51,7 +55,7 @@ function edit(i){
  f.onsubmit=e=>{e.preventDefault();saved={...Object.fromEntries(new FormData(f)),i};try{localStorage.setItem('churul-preview',JSON.stringify(saved))}catch{}draft()}
 }
 function draft(){
- if(!saved)return edit(0)
+ if(!saved)return edit(Number(document.body.dataset.design||0))
  const {a,b,date,venue,i,lang}=saved
  show(`<small>Your preview · ${projects[i][1]}</small><div class=viewer><div class="scene custom ${projects[i][0]}">${i===0||i===2?'<img src="'+projects[i][0]+'.webp" alt="">':'<img class=motif src="'+(i===1?'lamp':'rose')+'.webp" alt="">'}<div class=letter lang="${lang==='ml'?'ml':'en'}"><span>${lang==='ml'?'സ്നേഹപൂർവം ക്ഷണിക്കുന്നു':'YOU ARE INVITED'}</span><strong></strong><b></b><div></div></div></div></div><div class=choices><button class=pick onclick="edit(${i})">Edit card</button>${order(i)}</div><p><button onclick="clearPreview()">Delete saved preview</button></p>`)
  const l=$('dialog .letter')
@@ -63,6 +67,7 @@ function draft(){
 function clearPreview(){try{localStorage.removeItem('churul-preview');localStorage.removeItem('wedding-preview')}catch{}saved=null;modal.close()}
 
 ;(()=>{
+if(!$('#rsvp'))return
 const form=$('#rsvp form'), review=$('#review'), attending=$('#attending'), boxes=[];
 const confirmReply=$('#confirmReply'),edit=$('#edit'),feedback=$('#feedback'),withdraw=$('#withdraw');
 const fields=form.elements, size=fields.count, contact=fields.contact
@@ -148,4 +153,15 @@ withdraw.onclick=()=>{
  edit.onclick=confirmed
  confirmReply.onclick=reset
 }
+})()
+
+;(()=>{
+ const theme=document.querySelector('.theme')
+ try{
+   if(sessionStorage.getItem('churul-colour')==='light'){
+     document.body.classList.add('light')
+     theme.setAttribute('aria-checked','false')
+   }
+ }catch{}
+ theme.addEventListener('click',()=>{try{sessionStorage.setItem('churul-colour',document.body.classList.contains('light')?'light':'dark')}catch{}})
 })()
