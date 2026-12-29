@@ -66,8 +66,9 @@ header .brand{font-size:26px}header .brand span:last-child{font-size:9px}header{
 .screen .letter{opacity:0;transition:opacity .7s,transform .7s;transform:translateY(10px)}.revealNames .letter{opacity:1;transform:none}
 section{padding:68px 0}h2{font-size:clamp(38px,4.4vw,58px);margin:14px auto 32px;text-wrap:balance}.titleRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}.titleRow b{font-size:22px;color:var(--gold)}#designs h2{margin:12px 0}.note{margin:6px 0 24px;max-width:none;font-size:16px}
 #collection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;grid-auto-flow:row;overflow:visible;gap:20px;padding:0}
-#collection article{padding:10px;display:flex;flex-direction:column}.filmTile{display:grid;place-items:center;width:100%;padding:15px 0 19px;background:radial-gradient(ellipse at 60% 0,#456183,#0a1c39);border-radius:16px;position:relative;overflow:hidden}
-.filmTile .scene{width:50%;aspect-ratio:9/16;outline:5px solid #091225;box-shadow:0 6px 35px #010919cf;border-radius:12%/7%;transition:transform .35s}.filmTile:hover .scene{transform:scale(1.04)}
+#collection article{padding:10px;display:flex;flex-direction:column}.filmTile{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;width:100%;padding:10px 0 14px;background:radial-gradient(ellipse at 60% 0,#456183,#0a1c39);border-radius:16px;position:relative;overflow:hidden}
+.filmTile .scene{width:53%;aspect-ratio:9/16;min-height:0;background:#091225;box-shadow:0 6px 35px #010919cf;border-radius:12%/7%;transition:transform .35s}.filmTile .scene>img{inset:2.5%;width:95%;height:95%;border-radius:10% / 5.5%}
+.filmTile:hover .scene{transform:scale(1.04)}
 .filmTile>span{position:absolute;bottom:14px;border-radius:30px;background:#fff;color:#0c1a34;font-size:13px;font-weight:700;padding:8px 18px}
 .tileText{padding:14px 9px 8px;display:flex;flex-direction:column;flex:1}.tileText small{letter-spacing:.09em}#collection h3{font-size:25px;margin:12px 0 0;font-weight:700}#collection p{white-space:normal;overflow:visible;text-overflow:clip;margin:10px 0 20px;font-size:16px}.buy{margin:auto 0 0}.buy button:first-child{border:1px solid #e4c28d55}
 #examples article{display:flex;flex-direction:column}#examples button{margin-top:auto;align-self:start}#examples h3{margin-bottom:4px}#examples p[lang=ml]{margin-bottom:0}
