@@ -1,0 +1,10 @@
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body .round,body #music{width:36px;height:36px}
+body .round svg,body #music svg{width:17px;height:17px}
+.round::after,#music::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+#invitation .letter h2{font-size:2.6rem}
+#invitation .letter p:not(.label){font-size:1.12rem;line-height:1.38}
+#invitation .clock b{width:66px;font-size:1.42rem}
+#invitation .clock small{font-size:.79rem;letter-spacing:.025em}
+#invitation .clock{gap:12px}
+#invitation .letter p.date{font-size:1.28rem}

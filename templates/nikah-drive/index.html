@@ -13,14 +13,14 @@
 <main class="product">
 <div class="layout">
  <div class="mediaPane">
-  <div class="device"><iframe class="liveFrame" title="Nikah Drive live invitation" src="/demos/nikah/"></iframe>
+  <div class="device"><div class="phoneGlass"><iframe class="liveFrame" title="Nikah Drive live invitation" src="/demos/nikah/"></iframe></div>
   <button hidden class="filmScreen" type="button" aria-label="Play opening film">
     <div class="scene screen nikah"><img src="intro-nikah.webp" alt=""><video muted playsinline preload="metadata" poster="intro-nikah.webp"></video>
     <div class="letter"><span>THE WEDDING OF</span><strong>Aaliya<i>&amp;</i>Kabir</strong><b>13–14 February 2027</b>Udaipur</div></div>
     <span class="playHint">Play opening</span>
   </button></div>
   <p class="touchHint">Tap to start, then swipe up inside the phone</p>
-  <div class="playbar"><button id="replay">↻ Restart demo</button><span></span><a class="demoLink" href="/demos/nikah/" target="_blank" rel="noopener noreferrer">Full screen </a></div>
+  <div class="playbar"><button id="replay">↻ Restart demo</button><span></span><a class="demoLink" href="/live/nikah/">Live demo </a></div>
  </div>
  <div class="description">
   <div class="chips"><span>Nikah invitation</span><span>Animated invitation</span></div>
@@ -34,7 +34,7 @@
    <div class="variants"><label><input type="radio" name="opening" value="Ivory Lace" data-art="ivory" ><img src="intro-ivory.webp" alt=""><span>Ivory Lace</span></label><label><input type="radio" name="opening" value="Navy Wax Seal" data-art="palace" ><img src="intro-palace.webp" alt=""><span>Navy Wax Seal</span></label><label><input type="radio" name="opening" value="Rose Drive" data-art="nikah" checked><img src="intro-nikah.webp" alt=""><span>Rose Drive</span></label></div>
   </fieldset>
   <div class="actionSet"><a href="https://wa.me/919074805151?text=Hello%20Churul%2C%20I%20would%20like%20to%20know%20more%20about%20Nikah%20Drive." class="gold reserve" data-order="1">Order this invitation</a><button class="personal" onclick="edit(1)">Try it with your names</button></div>
-  <button type="button" class="live">Explore the invitation in the phone</button>
+  <a class="live" href="/live/nikah/">Open live demo</a>
   <button type="button" class="moreFilm" onclick="introPicker.pause();play(1)">Watch the full drive film</button><div class="info">
    <details><summary>What your guests see</summary><p>Open the live demo for Aaliya and Kabir’s sample celebration in Udaipur. Explore the details for Mehndi and Nikah, then visit the RSVP form. The demo uses the original opening.</p></details>
    <details><summary>How ordering works</summary><p>Choose an opening and send your details through the enquiry form. We save your enquiry before opening WhatsApp. We’ll confirm the events, wording and final price with you there. No payment is taken on this page.</p></details>
@@ -46,5 +46,5 @@
 <div class="related"><h2>Explore more <em>designs.</em></h2><div><a href="/templates/ivory-heirloom/"><img loading="lazy" src="intro-ivory.webp" alt=""><span>Ivory Heirloom</span><b></b></a><a href="/templates/palace-by-the-lake/"><img loading="lazy" src="intro-palace.webp" alt=""><span>Palace by the Lake</span><b></b></a></div></div>
 </main><footer><div class="wrap columns"><div><span class=brand aria-label="Churul"><span lang=ml>ചുരുൾ</span><span>CHURUL</span></span><p>Wedding invitations and RSVPs for Kerala and India.</p></div><div>Explore<a href="/#designs">Designs</a><a href="/#rsvp">RSVP demo</a><a href="/#how">How it works</a></div><div>Invitations<a href="/templates/ivory-heirloom/">Ivory Heirloom</a><a href="/templates/nikah-drive/">Nikah Drive</a><a href="/templates/palace-by-the-lake/">Palace by the Lake</a></div><div>Help<a href="/#faq">FAQ</a><a href="/#privacy" onclick="document.getElementById('privacy').open=true">Privacy</a><button onclick="draft()">My preview</button></div><div>WhatsApp<a href="https://wa.me/919074805151" target="_blank" rel="noopener noreferrer">+91 90748 05151</a></div></div><a href="/#top">Back to top　↑</a><div>© 2026 Churul</div><div class=word lang=ml aria-hidden=true>ചുരുൾ</div></footer>
 <dialog><button aria-label="Close" onclick="modal.close()" class=x>×</button><div id=content></div></dialog>
-<script src="app.js"></script><script src="templates/design.js"></script><script src="orders.js"></script>
+<script src="app.js"></script><script src="templates/phone.js"></script><script src="templates/design.js"></script><script src="orders.js"></script>
 </body></html>

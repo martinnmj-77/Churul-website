@@ -1,6 +1,7 @@
 const introPicker=(()=>{
  const options=[...document.querySelectorAll('.variants input')],names=options.map(o=>o.value)
  const frame=$('.liveFrame'),instructions=$('.touchHint'),tip=matchMedia('(pointer:fine)').matches ? instructions.textContent.replace('Tap','Click').replace('swipe up','scroll') : instructions.textContent,replay=$('#replay')
+ const glass=frame.parentElement
  const screen=$('.filmScreen'),video=screen.querySelector('video'),sceneEl=screen.querySelector('.scene'),hint=$('.playHint')
  const key='churul-intro'
  let current=options.find(x=>x.checked),ended=false
@@ -19,7 +20,8 @@ const introPicker=(()=>{
  function live(){
    screen.hidden=true
    video.pause()
-   if(!frame.isConnected)screen.before(frame)
+   if(!frame.isConnected)glass.append(frame)
+   glass.hidden=false
    instructions.textContent=tip
    replay.textContent='↻ Restart demo'
  }
@@ -27,7 +29,6 @@ const introPicker=(()=>{
    $('.device').scrollIntoView({block:'center'})
    if(screen.hidden)frame.focus({preventScroll:true})
  }
- $('.live').onclick=()=>{live();focusPhone()}
  function finish(){ended=true;live()}
  function loadOpening(play){
    const art=current.dataset.art
@@ -39,6 +40,7 @@ const introPicker=(()=>{
      return
    }
    frame.remove()
+   glass.hidden=true
    screen.hidden=false
    instructions.textContent='Opening sample · '+current.value
    replay.textContent='Back to live demo'

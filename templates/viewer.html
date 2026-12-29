@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{title}} · Live demo | Churul</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/templates/design.css">
+<style>@font-face{font-family:Man;src:url(/man.woff2);font-display:swap}</style>
+</head>
+<body class="viewer">
+<main class="device">
+  <div class="phoneGlass"><iframe class="liveFrame" title="{{title}} live invitation" src="/demos/{{key}}/"></iframe></div>
+  <nav class="viewerBar" aria-label="Demo controls">
+    <a href="/templates/{{slug}}/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back</a>
+    <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.25 8.25 0 1 1 1 7M4 4v6h6"/></svg>Restart</button>
+  </nav>
+</main>
+<script src="/templates/phone.js"></script>
+</body></html>

@@ -68,7 +68,13 @@ function render(key,source){
     }
   }
   html=html.replace('<head>', '<head><base href="/demos/'+key+'/">').replace('</head>',`<meta http-equiv="Content-Security-Policy" content="form-action 'none'"><style>html,body{overscroll-behavior-y:contain}</style></head>`)
+  html=html.replace('</head>', '<link rel="stylesheet" href="/templates/demo-content.css"></head>')
   writeFileSync(dest+'/index.html',html)
+  const slug={ivory:'ivory-heirloom',nikah:'nikah-drive',palace:'palace-by-the-lake'}[key]
+  const title=read('templates/'+slug+'/index.html').match(/<title>(.*?) ·/)[1]
+  mkdirSync('dist/live/'+key,{recursive:true})
+  writeFileSync('dist/live/'+key+'/index.html',read('templates/viewer.html')
+    .replaceAll('{{key}}',key).replaceAll('{{title}}',title).replaceAll('{{slug}}',slug))
 }
 rmSync('dist',{force:true,recursive:true})
 mkdirSync('dist/demos',{recursive:true})
