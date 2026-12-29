@@ -13,12 +13,14 @@
 <main class="product">
 <div class="layout">
  <div class="mediaPane">
-  <div class="device"><button class="filmScreen" type="button" aria-label="Play opening film">
+  <div class="device"><iframe class="liveFrame" title="Nikah Drive live invitation" src="/demos/nikah/"></iframe>
+  <button hidden class="filmScreen" type="button" aria-label="Play opening film">
     <div class="scene screen nikah"><img src="intro-nikah.webp" alt=""><video muted playsinline preload="metadata" poster="intro-nikah.webp"></video>
     <div class="letter"><span>THE WEDDING OF</span><strong>Aaliya<i>&amp;</i>Kabir</strong><b>13–14 February 2027</b>Udaipur</div></div>
     <span class="playHint">Play opening</span>
   </button></div>
-  <div class="playbar"><button id="replay">↻　Replay opening</button><span></span><a class="demoLink" href="https://udaipur-nikah-garden-27.huedlife-6309.chatgpt.site" target="_blank" rel="noopener noreferrer">Live demo </a></div>
+  <p class="touchHint">Tap to start, then swipe up inside the phone</p>
+  <div class="playbar"><button id="replay">↻ Restart demo</button><span></span><a class="demoLink" href="/demos/nikah/" target="_blank" rel="noopener noreferrer">Full screen </a></div>
  </div>
  <div class="description">
   <div class="chips"><span>Nikah invitation</span><span>Animated invitation</span></div>
@@ -32,7 +34,7 @@
    <div class="variants"><label><input type="radio" name="opening" value="Ivory Lace" data-art="ivory" ><img src="intro-ivory.webp" alt=""><span>Ivory Lace</span></label><label><input type="radio" name="opening" value="Navy Wax Seal" data-art="palace" ><img src="intro-palace.webp" alt=""><span>Navy Wax Seal</span></label><label><input type="radio" name="opening" value="Rose Drive" data-art="nikah" checked><img src="intro-nikah.webp" alt=""><span>Rose Drive</span></label></div>
   </fieldset>
   <div class="actionSet"><a href="https://wa.me/919074805151?text=Hello%20Churul%2C%20I%20would%20like%20to%20know%20more%20about%20Nikah%20Drive." class="gold reserve" data-order="1">Order this invitation</a><button class="personal" onclick="edit(1)">Try it with your names</button></div>
-  <a class="live" target="_blank" rel="noopener noreferrer" href="https://udaipur-nikah-garden-27.huedlife-6309.chatgpt.site">Open the full interactive invitation </a>
+  <button type="button" class="live">Explore the invitation in the phone</button>
   <button type="button" class="moreFilm" onclick="introPicker.pause();play(1)">Watch the full drive film</button><div class="info">
    <details><summary>What your guests see</summary><p>Open the live demo for Aaliya and Kabir’s sample celebration in Udaipur. Explore the details for Mehndi and Nikah, then visit the RSVP form. The demo uses the original opening.</p></details>
    <details><summary>How ordering works</summary><p>Choose an opening and send your details through the enquiry form. We save your enquiry before opening WhatsApp. We’ll confirm the events, wording and final price with you there. No payment is taken on this page.</p></details>
