@@ -5,6 +5,10 @@ let config,token='',orders=[],generation=0,expiry
 const say=msg=>$('message').textContent=msg
 const el=(tag,value='')=>{const node=document.createElement(tag);node.textContent=value;return node}
 const stamp=s=>new Date(s).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'})
+function opening(d){
+ const match=/^Opening film: (Ivory Lace|Navy Wax Seal|Rose Drive)\n/.exec(d.notes)
+ return match?[match[1],d.notes.slice(match[0].length)]:['',d.notes]
+}
 const ref=o=>o.id.slice(0,8).toUpperCase()
 const options=(node,list,value)=>{for(const option of list)node.add(new Option(option,option,false,option===value))}
 options($('filter'),stages)
@@ -73,7 +77,7 @@ function render(){
  for(const o of list){
    const d=o.details,card=el('details'),head=el('summary'),lines=el('dl'),actions=el('div')
    head.append(el('strong',d.a+' & '+d.b),el('span',d.design),el('span',d.date),el('b',o.stage+' · '+o.payment))
-   for(const [label,value] of [['Reference',ref(o)],['Received',stamp(o.created_at)+' IST'],['WhatsApp',d.phone],['Email',d.email],['Venue',d.venue],['Language',d.lang],['Requests',d.notes]])lines.append(el('dt',label),el('dd',value||'—'))
+   for(const [label,value] of [['Reference',ref(o)],['Received',stamp(o.created_at)+' IST'],['WhatsApp',d.phone],['Email',d.email],['Venue',d.venue],['Language',d.lang],['Opening film',opening(d)[0]],['Requests',opening(d)[1]]])lines.append(el('dt',label),el('dd',value||'—'))
    actions.className='actionsRow'
    function field(label,values,value){
      const wrap=el('label',label),select=el('select');options(select,values,value);wrap.append(select);actions.append(wrap);return select
@@ -97,10 +101,10 @@ function render(){
  }
 }
 $('download').onclick=()=>{
- const rows=[['Reference','Received IST','Name','Partner','WhatsApp','Email','Date','Venue','Design','Language','Notes','Status','Payment']]
+ const rows=[['Reference','Received IST','Name','Partner','WhatsApp','Email','Date','Venue','Design','Language','Opening film','Notes','Status','Payment']]
  for(const o of filtered()){
    const d=o.details
-   rows.push([ref(o),stamp(o.created_at),d.a,d.b,d.phone,d.email,d.date,d.venue,d.design,d.lang,d.notes,o.stage,o.payment])
+   rows.push([ref(o),stamp(o.created_at),d.a,d.b,d.phone,d.email,d.date,d.venue,d.design,d.lang,...opening(d),o.stage,o.payment])
  }
  const cell=value=>{let s=String(value).replace(/[\r\n\t]/g,' ');if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
  const url=URL.createObjectURL(new Blob(['\ufeff',rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}))

@@ -1,6 +1,6 @@
 ;(()=>{
  const endpoint='/api/orders'
- const whatsapp=(design,id)=>'https://wa.me/919074805151?text='+encodeURIComponent('Hello Churul, I’d like to discuss my wedding invitation enquiry '+id.slice(0,8).toUpperCase()+' ('+design+'). Could you confirm availability and pricing?')
+ const whatsapp=(design,id,intro)=>'https://wa.me/919074805151?text='+encodeURIComponent('Hello Churul, I’d like to discuss my wedding invitation enquiry '+id.slice(0,8).toUpperCase()+' ('+design+', '+intro+' intro). Could you confirm availability and pricing?')
  const config=()=>fetch(endpoint,{cache:'no-store',signal:AbortSignal.timeout(10000)}).then(async r=>{
    if(!r.ok)throw Error()
    return r.json()
@@ -10,6 +10,7 @@
    const link=e.target.closest('a[data-order]')
    if(!link)return
    e.preventDefault()
+   introPicker.pause()
    if(loading)return
    loading=true
    const label=link.textContent
@@ -29,6 +30,7 @@
    show(`<small>Churul · Wedding invitations</small><h3>Tell us about your day</h3>
    <form id="enquiry">
     <label class="wide">Invitation design<select name="design">${projects.map(p=>'<option>'+p[1]+'</option>').join('')}<option>Undecided</option></select></label>
+    <label class="wide">Opening film<select name="intro">${introPicker.names.map(n=>'<option>'+n+'</option>').join('')}</select></label>
     <label>Your name<input name="a" required maxlength="70" autocomplete="given-name"></label>
     <label>Partner’s name<input name="b" maxlength="70" required></label>
     <label>WhatsApp number<input name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" required maxlength="24"></label>
@@ -43,6 +45,10 @@
    </form>`)
    const form=$('#enquiry'),fields=form.elements,button=form.querySelector('button'),notice=form.querySelector('p')
    fields.design.value=design
+   fields.intro.value=introPicker.forDesign(index)
+   fields.design.onchange=()=>{if(index!=='')fields.intro.value=introPicker.forDesign(fields.design.selectedIndex)}
+   fields.intro.onchange=()=>introPicker.choose(fields.intro.value)
+   fields.notes.maxLength=950
    fields.date.min=new Date(Date.now()+19800000).toISOString().slice(0,10)
    if(saved){
      for(const k of ['a','b','date','venue'])fields[k].value=saved[k]||''
@@ -60,6 +66,8 @@
      if(/^91\d{10}$/.test(data.phone))data.phone='+'+data.phone
      if(!/^\+[1-9]\d{7,14}$/.test(data.phone)){notice.textContent='Enter a 10-digit Indian number or include the country code.';fields.phone.focus();return}
      if(!data.a||!data.b||!data.venue){notice.textContent='Please enter both names and the venue or city.';return}
+     const intro=data.intro;delete data.intro
+     data.notes='Opening film: '+intro+'\n'+data.notes
      const fingerprint=JSON.stringify(data)
      if(previous!==fingerprint){id=crypto.randomUUID();previous=fingerprint}
      busy=true;button.disabled=true;button.textContent='Saving your enquiry…';notice.textContent=''
@@ -69,7 +77,7 @@
        const result=await r.json()
        if(!r.ok||result.id!==id)throw Error(result.error||'unavailable')
        if(!form.isConnected||!modal.open)return
-       const href=whatsapp(data.design,id)
+       const href=whatsapp(data.design,id,intro)
        show('<small>Enquiry '+id.slice(0,8).toUpperCase()+'</small><h3>Details saved</h3><p>We’ve received your enquiry. Continue on WhatsApp to discuss your invitation.</p><a class="gold" rel="noreferrer">Open WhatsApp</a>')
        content.querySelector('a').href=href
        location.assign(href)

@@ -1,0 +1,46 @@
+#intros{scroll-margin-top:96px;margin-top:clamp(52px,7vw,98px);border-top:1px solid var(--edge);padding-top:clamp(46px,6vw,86px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:22px 7%;text-align:left;align-items:start}
+#intros .introTitle{grid-column:2}
+#intros h2{margin:10px 0 16px;line-height:1.08}
+#intros p{margin:0;max-width:43ch;color:var(--muted);font-size:16px}
+#intros .theatre{grid-row:1/3;grid-column:1;position:relative;display:grid;place-items:center;align-self:stretch;isolation:isolate;border-radius:28px;background:radial-gradient(ellipse at 52% 44%,#294873,#0b1e40 73%,#07152e);overflow:hidden;padding:36px 0;box-shadow:inset 0 0 0 1px #dbb66538}
+#intros .theatre:before,#intros .theatre:after{content:'';position:absolute;width:88%;height:116%;border:1px solid #e6c78545;border-radius:50%;transform:rotate(33deg);z-index:-1}
+#intros .theatre:after{transform:rotate(-33deg)}
+#intros .introFilm{width:min(62%,288px);aspect-ratio:9/16;display:block;border-radius:16px;box-shadow:0 0 0 4px #0b1730,0 0 0 5px #efd3999e,0 22px 44px #02071491;overflow:hidden;position:relative;color:white}
+.introFilm img,.introFilm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.introFilm span{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);border:1px solid #e4bf72a8;background:#081938eb;padding:10px 18px;border-radius:40px;font:650 13px Man,sans-serif;white-space:nowrap}
+.introFilm.playing span{opacity:0}
+.introFilm.playing:focus-visible span{opacity:1}
+#intros .choicesIntro{display:grid;gap:10px}
+#intros .optionIntro{display:flex;align-items:center;text-align:left;width:100%;padding:10px 18px 10px 11px;gap:16px;border-radius:16px;border:1px solid var(--edge);transition:background .2s,border-color .2s}
+#intros .optionIntro[aria-pressed=true],#intros .optionIntro:hover{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 7%,transparent)}
+.optionIntro img{width:55px;height:64px;object-fit:cover;border-radius:9px}
+.optionIntro b{display:block;font:400 26px/1.2 Ser,serif}
+.optionIntro span{color:var(--muted);font-size:13px}
+.optionIntro:after{content:'';margin-left:auto;width:18px;height:18px;border-radius:50%;border:1px solid var(--edge);flex:none}
+.optionIntro[aria-pressed=true]:after{border-color:var(--gold);background:radial-gradient(circle,var(--gold) 43%,transparent 47%)}
+#intros .introOrder{margin-top:12px;justify-self:start}
+@media(max-width:760px){
+ #intros{display:flex;flex-direction:column;gap:18px}
+ #intros .theatre{padding:20px 0;border-radius:18px}
+ #intros .introFilm{width:min(48%,21dvh,205px);border-radius:11px}
+ #intros .choicesIntro{width:100%;gap:8px}
+ #intros .optionIntro{gap:12px;padding:8px 12px 8px 8px}
+ .optionIntro img{width:40px;height:50px}
+ .optionIntro b{font-size:22px}
+ .optionIntro span{font-size:12px}
+ #intros .introOrder{justify-self:stretch;margin-top:6px}
+ #intros p{font-size:14px}
+ .introFilm span{padding:7px 12px;font-size:12px}
+}
+#intros{scroll-margin-top:0}
+@media(max-width:760px){
+ #intros{padding-top:32px;gap:16px}
+ #intros .choicesIntro{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ #intros .optionIntro{display:flex;flex-direction:column;text-align:center;padding:8px 3px;gap:6px;border-radius:12px;position:relative}
+ #intros .optionIntro img{width:50px;height:58px}
+ #intros .optionIntro b{font:650 12px/1.3 Man,sans-serif}
+ #intros .optionIntro span,#intros .optionIntro:after{display:none}
+ #intros .optionIntro[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--gold)}
+ #intros .introOrder{grid-column:1/-1}
+ #intros .introFilm{width:min(48%,19dvh,205px)}
+}
