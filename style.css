@@ -108,3 +108,8 @@ header .gold{white-space:nowrap}#faq .gold{justify-self:start;align-self:start}#
 #reply p.privacy{font-size:12px;margin-bottom:0}
 @media(max-width:760px){#rsvp .replyLetter{width:96px;height:80px;margin-bottom:10px}}
 @media(max-width:410px){#reply .choices{grid-template-columns:1fr}}
+
+#collection .buy .fullInvite{flex:1.25;padding:10px 8px;font-size:13px;gap:5px;white-space:nowrap}
+#collection .buy button{white-space:nowrap;min-width:104px}
+dialog .control .fullInvite{font-size:13px;padding:8px 14px;gap:5px}
+@media(max-width:370px){#collection .buy .fullInvite,#collection .buy button{font-size:12px}}

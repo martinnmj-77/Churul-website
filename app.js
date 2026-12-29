@@ -19,14 +19,18 @@ function scene(i,mode='poster'){
 $('.centre').innerHTML=scene(0)
 $('.left').innerHTML='<img src="seal.webp" alt="">'
 $('.right').innerHTML=scene(1)
-$('#collection').innerHTML=projects.slice(0,3).map(([key,name,a,b,date,city,copy],i)=>`<article><button class=filmTile onclick="play(${i})" aria-label="Play ${name}">${scene(i,'tile')}<span>▶　Sample film</span></button><div class=tileText><small>${city} · ${a} &amp; ${b}</small><h3>${name}</h3><p>${copy}</p><div class=buy><button onclick="edit(${i})">Try your names</button><button class=gold onclick="play(${i})">Watch film</button></div></div></article>`).join('')
+const inviteURLs=["https://ivory-heirloom-kerala.huedlife-6309.chatgpt.site","https://udaipur-nikah-garden-27.huedlife-6309.chatgpt.site","https://aarohi-kabir-gulbagh-2027.huedlife-6309.chatgpt.site"]
+function openInvite(i){
+ return `<a class="gold fullInvite" target="_blank" rel="noopener noreferrer" href="${inviteURLs[i]}" aria-label="Open ${projects[i][1]} invitation in a new tab">Open invitation <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>`
+}
+$('#collection').innerHTML=projects.slice(0,3).map(([key,name,a,b,date,city,copy],i)=>`<article><button class=filmTile onclick="play(${i})" aria-label="Play ${name}">${scene(i,'tile')}<span>▶　Sample film</span></button><div class=tileText><small>${city} · ${a} &amp; ${b}</small><h3>${name}</h3><p>${copy}</p><div class=buy><button onclick="edit(${i})">Try your names</button>${openInvite(i)}</div></div></article>`).join('')
 function order(i){
  const msg='Hello Churul, I’d like to order the '+projects[i][1]+' wedding invitation. Could you confirm availability and pricing?'
  return `<a data-order="${i}" class=gold rel="noopener noreferrer" target="_blank" href="https://wa.me/919074805151?text=${encodeURIComponent(msg)}">Order on WhatsApp</a>`
 }
 function play(i){
  const [key,name]=projects[i]
- show(`<small>Sample · ${name}</small><div class=viewer>${scene(i,'screen')}</div><div class=control><button id=pause>Pause</button><button id=replay>Replay</button>${i>1?'<button onclick="play('+(i===2?3:2)+')">'+(i===2?'Garden drive':'Palace opening')+'</button>':''}</div><div class=choices><button class=pick onclick="edit(${i})">Try your names</button>${order(i)}</div>`)
+ show(`<small>Sample · ${name}</small><div class=viewer>${scene(i,'screen')}</div><div class=control><button id=pause>Pause</button><button id=replay>Replay</button>${i>1?'<button onclick="play('+(i===2?3:2)+')">'+(i===2?'Garden drive':'Palace opening')+'</button>':''}${i<3?openInvite(i):''}</div><div class=choices><button class=pick onclick="edit(${i})">Try your names</button>${order(i)}</div>`)
  const v=$('dialog video'),sceneEl=v.parentElement,pause=$('#pause')
  v.onpause=()=>pause.textContent=v.ended?'Play again':'Play'
  v.onplay=()=>pause.textContent='Pause'
