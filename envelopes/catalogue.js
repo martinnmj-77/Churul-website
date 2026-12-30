@@ -21,13 +21,13 @@ const introPicker=(()=>{
    $('#tones').append(btn)
  }
  function render(){
-   const term=$('#find').value.trim().toLowerCase().replace(/^#/,'')
+   const term=$('#find').value.trim().toLowerCase()
    list=envelopes.items.filter(e=>(tone==='All'||e.tone===tone)&&(e.label+' '+e.tone).toLowerCase().includes(term))
    for(const b of $('#tones').children)b.setAttribute('aria-pressed',String(tone===b.textContent))
-   $('#result').textContent=list.length?list.length+(list.length===1?' envelope':' envelopes'):'No matching envelopes. Try another colour or number.'
+   $('#result').textContent=list.length?list.length+(list.length===1?' envelope':' envelopes'):'No matching envelopes. Try another colour or name.'
    $('#reset').hidden=!!list.length
    grid.innerHTML=list.map(e=>`<article data-id="${e.id}"><button class="zoomArt" aria-label="Preview ${e.label}"><img loading="lazy" decoding="async" src="${e.src}" alt="${e.name}"><span>View</span></button>
-   <div class="itemFoot"><div><small>NO. ${e.id}</small><h2>${e.name}</h2></div><button class="chooseArt" aria-label="Select ${e.label}">Select</button></div></article>`).join('')
+   <div class="itemFoot"><div><h2>${e.name}</h2></div><button class="chooseArt" aria-label="Select ${e.label}">Select</button></div></article>`).join('')
    update()
  }
  function update(){

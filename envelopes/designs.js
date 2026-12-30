@@ -30,7 +30,6 @@ const envelopes=(()=>{
  ['39','Indigo Moon','Blue'],
  ['41','Royal Velvet','Purple'],
  ['42','Botanical Sage','Green'],
- ['43','Lily Petal','Burgundy'],
  ['44','Garnet Jewel','Burgundy'],
  ['45','Burgundy Feather','Burgundy'],
  ['46','Blush Orchid','Blush'],
@@ -44,9 +43,8 @@ const envelopes=(()=>{
  ['56','Mughal Arch','Ivory'],
  ['57','Celestial Pearl','Ivory'],
  ['58','Pearl Palace','Ivory'],
- ['59','Peacock Bronze','Teal'],
  ['60','Embroidered Teal','Teal']
- ].map(([id,name,tone])=>({id,name,tone,label:'#'+id+' · '+name,src:'/envelopes/art/'+id+'.webp'}))
+ ].map(([id,name,tone])=>({id,name,tone,label:name,src:'/envelopes/art/'+id+'.webp'}))
  const key='churul-envelope'
  let selected
  const lookup=id=>items.find(e=>e.id===id)
@@ -58,7 +56,7 @@ const envelopes=(()=>{
  function refresh(){
    document.querySelectorAll('.envLink').forEach(a=>{
      if(!a.dataset.original)a.dataset.original=a.textContent
-     a.textContent=selected?'Envelope '+selected.label+' · Change ↗':a.dataset.original
+     a.textContent=selected?'Envelope · '+selected.label+' · Change ↗':a.dataset.original
    })
    window.dispatchEvent(new Event('envelopechange'))
  }
