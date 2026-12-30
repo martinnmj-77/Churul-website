@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="finish.css"><link rel="stylesheet" href="orders.css"><link rel="stylesheet" href="templates/design.css">
 </head><body id="top" data-design="1">
 <header><a href="/#top"><span class=brand aria-label="Churul"><span lang=ml>ചുരുൾ</span><span>CHURUL</span></span></a>
-<nav><a href="/#designs">Designs</a><a href="/#intros">Intros</a><a href="/#rsvp">RSVP</a><a href="/#how">How it works</a><a href="/#examples">Samples</a><a href="/#faq">FAQ</a></nav>
+<nav><a href="/#designs">Designs</a><a href="/#intros">Intros</a><a href="/envelopes/">Envelopes</a><a href="/#rsvp">RSVP</a><a href="/#how">How it works</a><a href="/#examples">Samples</a><a href="/#faq">FAQ</a></nav>
 <button class="theme" type="button" role="switch" aria-label="Dark mode" aria-checked="true" onclick="this.setAttribute('aria-checked',String(!document.body.classList.toggle('light')))">
 <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.93 4.93 6.7 6.7M17.3 17.3l1.77 1.77M4.93 19.07 6.7 17.3M17.3 6.7l1.77-1.77"/></svg>
 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14.1A9 9 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z"/></svg>
@@ -33,6 +33,7 @@
   <fieldset class="ifilm"><legend>Choose your opening</legend>
    <div class="variants"><label><input type="radio" name="opening" value="Ivory Lace" data-art="ivory" ><img src="intro-ivory.webp" alt=""><span>Ivory Lace</span></label><label><input type="radio" name="opening" value="Navy Wax Seal" data-art="palace" ><img src="intro-palace.webp" alt=""><span>Navy Wax Seal</span></label><label><input type="radio" name="opening" value="Rose Drive" data-art="nikah" checked><img src="intro-nikah.webp" alt=""><span>Rose Drive</span></label></div>
   </fieldset>
+  <a class="envLink" href="/envelopes/?design=nikah-drive">Choose an envelope ↗</a>
   <div class="actionSet"><a href="https://wa.me/919074805151?text=Hello%20Churul%2C%20I%20would%20like%20to%20know%20more%20about%20Nikah%20Drive." class="gold reserve" data-order="1">Order this invitation</a><button class="personal" onclick="edit(1)">Try it with your names</button></div>
   <a class="live" href="/live/nikah/">Open live demo</a>
   <button type="button" class="moreFilm" onclick="introPicker.pause();play(1)">Watch the full drive film</button><div class="info">
@@ -46,5 +47,5 @@
 <div class="related"><h2>Explore more <em>designs.</em></h2><div><a href="/templates/ivory-heirloom/"><img loading="lazy" src="intro-ivory.webp" alt=""><span>Ivory Heirloom</span><b></b></a><a href="/templates/palace-by-the-lake/"><img loading="lazy" src="intro-palace.webp" alt=""><span>Palace by the Lake</span><b></b></a></div></div>
 </main><footer><div class="wrap columns"><div><span class=brand aria-label="Churul"><span lang=ml>ചുരുൾ</span><span>CHURUL</span></span><p>Wedding invitations and RSVPs for Kerala and India.</p></div><div>Explore<a href="/#designs">Designs</a><a href="/#rsvp">RSVP demo</a><a href="/#how">How it works</a></div><div>Invitations<a href="/templates/ivory-heirloom/">Ivory Heirloom</a><a href="/templates/nikah-drive/">Nikah Drive</a><a href="/templates/palace-by-the-lake/">Palace by the Lake</a></div><div>Help<a href="/#faq">FAQ</a><a href="/#privacy" onclick="document.getElementById('privacy').open=true">Privacy</a><button onclick="draft()">My preview</button></div><div>WhatsApp<a href="https://wa.me/919074805151" target="_blank" rel="noopener noreferrer">+91 90748 05151</a></div></div><a href="/#top">Back to top　↑</a><div>© 2026 Churul</div><div class=word lang=ml aria-hidden=true>ചുരുൾ</div></footer>
 <dialog><button aria-label="Close" onclick="modal.close()" class=x>×</button><div id=content></div></dialog>
-<script src="app.js"></script><script src="templates/phone.js"></script><script src="templates/design.js"></script><script src="orders.js"></script>
+<script src="app.js"></script><script src="templates/phone.js"></script><script src="templates/design.js"></script><script src="envelopes/designs.js"></script><script src="orders.js"></script>
 </body></html>

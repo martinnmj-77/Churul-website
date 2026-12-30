@@ -1,0 +1,74 @@
+const introPicker=(()=>{
+ const names=['Ivory Lace','Navy Wax Seal','Rose Drive']
+ let choice
+ try{choice=localStorage.getItem('churul-intro')}catch{}
+ return {names,forDesign:i=>names.includes(choice)?choice:names[[0,2,1][i]||0],choose(name){choice=name;try{localStorage.setItem('churul-intro',name)}catch{}},pause(){}}
+})()
+;(()=>{
+ const slug=new URLSearchParams(location.search).get('design')
+ const index=designPages.indexOf('/templates/'+slug+'/')
+ const bar=$('.selection'),grid=$('#gallery'),box=$('#artBox')
+ if(index>=0){
+   $('#return').href=designPages[index]
+   $('#return').textContent='← Back to '+projects[index][1]
+   bar.querySelector('a').dataset.order=index
+ }
+ let tone='All',list=[],current
+ for(const t of ['All',...new Set(envelopes.items.map(e=>e.tone))]){
+   const btn=document.createElement('button')
+   btn.textContent=t
+   btn.onclick=()=>{tone=t;render()}
+   $('#tones').append(btn)
+ }
+ function render(){
+   const term=$('#find').value.trim().toLowerCase().replace(/^#/,'')
+   list=envelopes.items.filter(e=>(tone==='All'||e.tone===tone)&&(e.label+' '+e.tone).toLowerCase().includes(term))
+   for(const b of $('#tones').children)b.setAttribute('aria-pressed',String(tone===b.textContent))
+   $('#result').textContent=list.length?list.length+(list.length===1?' envelope':' envelopes'):'No matching envelopes. Try another colour or number.'
+   $('#reset').hidden=!!list.length
+   grid.innerHTML=list.map(e=>`<article data-id="${e.id}"><button class="zoomArt" aria-label="Preview ${e.label}"><img loading="lazy" decoding="async" src="${e.src}" alt="${e.name}"><span>View</span></button>
+   <div class="itemFoot"><div><small>NO. ${e.id}</small><h2>${e.name}</h2></div><button class="chooseArt" aria-label="Select ${e.label}">Select</button></div></article>`).join('')
+   update()
+ }
+ function update(){
+   const selected=envelopes.selected
+   bar.hidden=!selected
+   if(selected){
+     bar.querySelector('img').src=selected.src
+     bar.querySelector('strong').textContent=selected.label
+   }
+   grid.querySelectorAll('article').forEach(a=>{
+     const active=a.dataset.id===selected?.id
+     const b=a.querySelector('.chooseArt')
+     b.setAttribute('aria-pressed',String(active))
+     b.textContent=active?'✓ Selected':'Select'
+   })
+ }
+ function preview(item){
+   current=item
+   $('.artView img').src=item.src
+   $('.artView img').alt=item.name
+   $('#artName').textContent=item.label
+   $('#pickArt').textContent=item===envelopes.selected?'Selected ✓':'Select envelope'
+   $('#prevArt').hidden=$('#nextArt').hidden=list.length<2
+   if(!box.open)box.showModal()
+ }
+ function move(n){preview(list[(list.indexOf(current)+n+list.length)%list.length])}
+ $('#prevArt').onclick=()=>move(-1)
+ $('#nextArt').onclick=()=>move(1)
+ box.onkeydown=e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}
+ $('.closeArt').onclick=()=>box.close()
+ $('#pickArt').onclick=()=>{envelopes.select(current.id);box.close()}
+ grid.onclick=e=>{
+   const b=e.target.closest('button')
+   if(!b)return
+   const item=envelopes.lookup(b.closest('article').dataset.id)
+   if(b.classList.contains('zoomArt'))preview(item)
+   else envelopes.select(item.id===envelopes.selected?.id?'':item.id)
+ }
+ $('#remove').onclick=()=>envelopes.select('')
+ $('#find').oninput=render
+ $('#reset').onclick=()=>{tone='All';$('#find').value='';render()}
+ window.addEventListener('envelopechange',update)
+ render()
+})()

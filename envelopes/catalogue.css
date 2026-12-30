@@ -1,0 +1,63 @@
+body{background:radial-gradient(ellipse 80% 580px at 50% 0,#173458,transparent),#071632}
+body.light{background:#faf8f3;color:#0a2042;--gold:#895c20;--edge:#152c482a;--muted:#435572;--wash:#10294e09}
+header{color:white;--gold:#f4d691}
+nav [aria-current]{color:#f4d691}
+.catalogue{padding:108px 0 155px}
+#return,#reset{font-size:14px;color:var(--gold);font-weight:650}
+.catTitle{text-align:center;margin:30px auto 40px}
+.catalogue small,.selection small{color:var(--gold);font:700 11px Man;letter-spacing:.15em}
+.catTitle h1{font:750 clamp(46px,6vw,82px)/1.1 Man;letter-spacing:-.056em;margin:12px 0}
+.catTitle h1 em{display:inline;font:italic 1.08em/1 Ser,serif;color:var(--gold);letter-spacing:-.02em}
+.catTitle p{max-width:53ch;margin:16px auto 0;color:var(--muted);line-height:1.55}
+.tools,#tones,.itemFoot,.selection,.artFoot{display:flex;align-items:center;gap:10px}
+.tools,.itemFoot,.artFoot{justify-content:space-between}
+.tools,#tones{flex-wrap:wrap}
+#tones{gap:7px}
+#tones button,.chooseArt,#find{font:650 13px Man;background:var(--wash);border:1px solid var(--edge);padding:10px 14px;border-radius:40px;color:inherit}
+#find{width:234px;padding:12px 17px;font-weight:500}
+#find::placeholder{color:var(--muted)}
+#tones button[aria-pressed=true],.chooseArt[aria-pressed=true]{background:var(--grad);color:#13203a}
+#tones button:hover,.chooseArt:hover{border-color:var(--gold)}
+#result{font:550 13px Man;color:var(--muted);margin:19px 0}
+#gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+#gallery article{background:var(--glass);box-shadow:var(--glass-lip),var(--glass-shadow);border:1px solid var(--glass-edge);border-radius:21px;padding:9px;min-width:0}
+#gallery article:has([aria-pressed=true]){border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.zoomArt{position:relative;display:block;overflow:hidden;border-radius:14px;width:100%;background:#102746;aspect-ratio:9/16}
+.zoomArt img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .45s}
+.zoomArt:hover img{transform:scale(1.035)}
+.zoomArt span{position:absolute;right:10px;bottom:10px;background:#071632c9;color:white;font:600 12px Man;border-radius:24px;padding:6px 14px}
+.itemFoot{padding:13px 5px 6px;min-height:87px}
+.itemFoot h2{text-align:left;font:400 23px/1.08 Ser,serif;letter-spacing:0;margin:4px 0 0}
+.chooseArt{font-size:12px;padding:9px 12px;flex:none}
+.selection{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:6;padding:10px 14px;gap:15px;width:min(580px,94%);border:1px solid #f6d89888;border-radius:21px;background:#081a34f5;backdrop-filter:blur(20px);color:white;box-shadow:0 9px 40px #01091777;--gold:#f4d691}
+.selection[hidden],#artBox [hidden]{display:none}
+.selection img{border-radius:6px;object-fit:cover}
+.selection strong{display:block;font-size:14px}
+#remove{font-size:25px;margin-left:auto;padding:6px}
+.selection a{white-space:nowrap}
+#artBox{width:min(95vw,560px);max-height:96dvh;padding:12px;border:1px solid #eacd8899;background:#0d203b;color:white;overflow:auto}
+#artBox::backdrop{background:#020a19df;backdrop-filter:blur(10px)}
+.artView{position:relative}
+.artView img{display:block;width:100%;height:min(74dvh,150vw,840px);object-fit:contain;border-radius:14px}
+#artBox .closeArt,.artView button{position:absolute;width:40px;height:40px;border-radius:50%;background:#081932dd;color:white;border:1px solid #fff5;font:26px/1 Man;z-index:2}
+.closeArt{top:17px;right:17px}
+.artView button{top:48%}
+#prevArt{left:5px}#nextArt{right:5px}
+.artFoot{padding:12px 4px 2px;text-align:left}
+.artFoot .gold{flex:none}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:1050px){#gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}}
+@media(max-width:760px){
+ #gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #gallery article{padding:6px;border-radius:17px;display:flex;flex-direction:column}
+ .itemFoot{display:flex;align-items:stretch;flex-direction:column;flex:1;padding:9px 2px 2px}
+ .itemFoot h2{font-size:20px}
+ .catTitle{margin:24px auto}.catTitle p{font-size:14px}
+ #tones button{font-size:12px;padding:8px 11px}
+ #find{width:100%;font-size:16px}
+ .selection{gap:6px;padding:8px}.selection strong,.artFoot strong{font-size:12px}
+ .selection small{font-size:9px}.selection a,.artFoot .gold{font-size:12px;padding:11px}
+ .catalogue{padding-top:90px}
+}
+@media(max-width:440px){.selection img{display:none}.selection a{white-space:normal;max-width:115px;text-align:center}.envField select{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.zoomArt:hover img{transform:none}}
