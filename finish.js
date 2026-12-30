@@ -10,7 +10,7 @@
  }
  let pool=null
  let frame=0,x=0,y=0,tx=0,ty=0,scale=1,size=1,prev=0
- let trailX=0,trailY=0
+ let trailX=0,trailY=0,leadX=0,leadY=0
  function clear(){
    cancelAnimationFrame(frame)
    frame=0
@@ -21,24 +21,28 @@
    frame=0
    const dt=Math.min(50,Math.max(1,now-prev))
    prev=now
-   const follow=1-Math.exp(-dt/83)
+   // Two stages smooth changes of direction and settle without bouncing.
+   const lead=1-Math.exp(-dt/43)
+   const follow=1-Math.exp(-dt/77)
+   leadX+=(tx-leadX)*lead
+   leadY+=(ty-leadY)*lead
    const ease=1-Math.exp(-dt/126)
-   x+=(tx-x)*follow
-   y+=(ty-y)*follow
+   x+=(leadX-x)*follow
+   y+=(leadY-y)*follow
    scale+=(size-scale)*ease
    trailX+=(tx-x-trailX)*ease
    trailY+=(ty-y-trailY)*ease
    // Deform along the direction of travel without flipping at a turn.
    const len=Math.hypot(trailX,trailY)
    const u=trailX/(len+1),v=trailY/(len+1)
-   const stretch=Math.min(.56,len/175)
+   const stretch=Math.min(.56,len/145)
    const a=scale*(1+stretch*(u*u-.36*v*v))
    const d=scale*(1+stretch*(v*v-.36*u*u))
    const b=scale*stretch*1.36*u*v
    const rect=pool.getBoundingClientRect()
    const transform='translate3d('+(x-rect.left-245)+'px,'+(y-rect.top-192.5)+'px,0) matrix('+[a,b,b,d,0,0]+') rotate(-13deg)'
    pool.style.setProperty('--pool-transform',transform)
-   if(len>.2||Math.abs(tx-x)+Math.abs(ty-y)>.2||Math.abs(scale-size)>.002)
+   if(len>.2||Math.hypot(leadX-x,leadY-y)>.2||Math.abs(tx-x)+Math.abs(ty-y)>.2||Math.abs(scale-size)>.002)
      frame=requestAnimationFrame(draw)
  }
  function point(e){
@@ -51,9 +55,11 @@
    tx=e.clientX
    ty=e.clientY
    if(pool!==next){
+     // Keep momentum between adjacent cards, reset on entry or a pointer jump.
+     const reset=!pool||touch||Math.hypot(tx-x,ty-y)>220
      clear()
      pool=next
-     x=tx;y=ty;scale=size;trailX=trailY=0
+     if(reset){leadX=x=tx;leadY=y=ty;scale=size;trailX=trailY=0}
    }
    pool.classList.toggle('flow-press',touch)
    pool.classList.toggle('flow-on',!touch)
