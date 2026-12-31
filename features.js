@@ -8,14 +8,25 @@
  const values=()=>fields.map(f=>f.value.trim()||f.defaultValue)
  const press=(buttons,index)=>buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===index)))
  const families=[['Mary','Wedding · Sadhya · Reception','We’ll join you for the wedding and lunch!'],['Thomas','Reception','Looking forward to the evening!']]
- const counts=[2,2,0], base=[146,132,186]
- const events=['Wedding','Sadhya','Reception']
+ const {celebrations:events,sum,n:total}=guestSample()
+ const counts=[2,2,0],base=events.map((event,i)=>sum(row=>row.events.includes(event))-counts[i])
+ const cover=()=>envelopes.selected||envelopes.lookup('115')
+ let inside=false,coverId=cover().id
  const setCaption=text=>one('.ft-caption').textContent=text
  function dashboard(){
+   if(!inside){
+     setCaption(cover().label)
+     screen.innerHTML='<button class="ft-cover" aria-label="Open sample invitation"><img alt=""><span>Tap to open</span></button>'
+     one('.ft-cover img').src=cover().src
+     one('.ft-cover').onclick=()=>{inside=true;dashboard();one('.ft-back').focus({preventScroll:true})}
+     return
+   }
    setCaption('IVORY HEIRLOOM')
    screen.innerHTML=scene(0)
    const letter=one('.letter')
    letter.innerHTML='<span>THE WEDDING OF</span><strong><div></div><i>&amp;</i><div></div></strong><b>18 January 2027</b><div></div>'
+   screen.insertAdjacentHTML('beforeend','<button class="ft-back">← Envelope</button>')
+   one('.ft-back').onclick=()=>{inside=false;dashboard();one('.ft-cover').focus({preventScroll:true})}
    updateCard()
  }
  function updateCard(){
@@ -26,15 +37,22 @@
    letter.lastChild.textContent=venue
    letter.classList.toggle('ft-long',Math.max(a.length,b.length)>8)
  }
- fields.forEach(f=>f.oninput=updateCard)
+ fields.forEach(f=>f.oninput=()=>{if(!inside){inside=true;dashboard()}else updateCard()})
+ window.addEventListener('envelopechange',()=>{
+   if(coverId===cover().id)return
+   coverId=cover().id
+   inside=false
+   if(step===0)dashboard()
+   if(step===1)chat()
+ })
  one('.ft-reset').onclick=()=>{fields.forEach(f=>f.value=f.defaultValue);updateCard()}
  function chat(){
    press(all('.ft-families button'),family)
    const [guest,functions,answer]=families[family], [a,b,venue]=values()
    setCaption('WHATSAPP PREVIEW')
-   screen.innerHTML=`<div class="ft-chat"><div class="ft-contact"><i>${guest[0]}</i>${guest} &amp; family</div><div class="ft-day">Today</div><div class="ft-bubble"><div class="ft-link"><img src="ivory.webp" alt=""><div><b></b><br>18 January 2027</div></div>Dear ${guest} and family, we’d love to have you with us!<div class="ft-place"></div><b>${functions}</b><div class="ft-time">10:32 am ✓✓</div></div><div class="ft-answer">${answer}<div class="ft-time">10:34 am</div></div></div>`
+   screen.innerHTML=`<div class="ft-chat"><div class="ft-contact"><i>${guest[0]}</i>${guest} &amp; family</div><div class="ft-day">Today</div><div class="ft-bubble"><div class="ft-link"><img src="${cover().src}" alt=""><div><b></b><br>18 January 2027</div></div>Dear ${guest} and family, we’d love to have you with us!<div class="ft-place"></div><b>${functions}</b><div class="ft-time">10:32 am ✓✓</div></div><div class="ft-answer">${answer}<div class="ft-time">10:34 am</div></div></div>`
    one('.ft-link b').textContent=a+' & '+b
-   one('.ft-place').textContent=family?'Kottayam':venue
+   one('.ft-place').textContent=venue
  }
  all('.ft-families button').forEach((b,i)=>b.onclick=()=>{family=i;chat()})
  one('.ft-bars').innerHTML=events.map(e=>`<div><span>${e}</span><div><i></i></div><b></b></div>`).join('')
@@ -42,7 +60,7 @@
    all('.ft-bars>div').forEach((row,i)=>{
      const n=base[i]+counts[i]
      row.querySelector('b').textContent=n
-     row.querySelector('i').style.width=n/2+'%'
+     row.querySelector('i').style.width=Math.min(100,n/total*100)+'%'
      one('.ft-counts output[data-id="'+i+'"]').textContent=counts[i]
      const buttons=rowButtons(i)
      buttons[0].disabled=counts[i]===0;buttons[1].disabled=counts[i]===6
