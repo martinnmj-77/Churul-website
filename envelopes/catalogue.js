@@ -27,7 +27,7 @@ const introPicker=(()=>{
    $('#result').textContent=list.length?list.length+(list.length===1?' envelope':' envelopes'):'No matching envelopes. Try another colour or name.'
    $('#reset').hidden=!!list.length
    grid.innerHTML=list.map(e=>`<article data-id="${e.id}"><button class="zoomArt" aria-label="Preview ${e.label}"><img loading="lazy" decoding="async" src="${e.src}" alt="${e.name}"><span>View</span></button>
-   <div class="itemFoot"><div><h2>${e.name}</h2></div><button class="chooseArt" aria-label="Select ${e.label}">Select</button></div></article>`).join('')
+   <div class="itemFoot"><div><h2>${e.name}</h2></div></div></article>`).join('')
    update()
  }
  function update(){
@@ -39,9 +39,8 @@ const introPicker=(()=>{
    }
    grid.querySelectorAll('article').forEach(a=>{
      const active=a.dataset.id===selected?.id
-     const b=a.querySelector('.chooseArt')
-     b.setAttribute('aria-pressed',String(active))
-     b.textContent=active?'✓ Selected':'Select'
+     a.classList.toggle("selected",active)
+     a.querySelector(".zoomArt").setAttribute("aria-current",String(active))
    })
  }
  function preview(item){
@@ -73,8 +72,7 @@ const introPicker=(()=>{
    const b=e.target.closest('button')
    if(!b)return
    const item=envelopes.lookup(b.closest('article').dataset.id)
-   if(b.classList.contains('zoomArt'))preview(item)
-   else envelopes.select(item.id===envelopes.selected?.id?'':item.id)
+   preview(item)
  }
  $('#remove').onclick=()=>envelopes.select('')
  $('#find').oninput=render
