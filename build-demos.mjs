@@ -79,7 +79,7 @@ function render(key,source){
 rmSync('dist',{force:true,recursive:true})
 mkdirSync('dist/demos',{recursive:true})
 for(const file of readdirSync('.')){
-  if(/\.(webp|woff2?|mp4|css|js|ttf|html|svg|txt)$/.test(file)||['admin','templates','guest-demo','envelopes'].includes(file))
+  if(/\.(webp|woff2?|mp4|css|js|ttf|html|svg|txt)$/.test(file)||['admin','templates','guest-demo','envelopes','create'].includes(file))
     cpSync(file,'dist/'+file,{recursive:true})
 }
 const scratch=mkdtempSync(tmpdir()+'/churul-')
