@@ -421,13 +421,13 @@ function switchRoute(to){
  window.scrollTo(0,0)
 }
 function uploadScreen(){
- el('start').innerHTML='<div class="eyebrow">STUDIO ASSISTANCE</div><h1>Request a <em>callback.</em></h1><p id="lead">Add your contact details and a clear photo or PDF of each side of your card. Send your request on WhatsApp and we’ll call you back.</p>'+
+ el('start').innerHTML='<div class="eyebrow">STUDIO ASSISTANCE</div><h1>Request a <em>callback.</em></h1><p id="lead">Add your contact details and a clear photo or PDF of each side of your card. Review your request before saving it.</p>'+
  '<div class="callbackFields"><label>Phone number<input id="callbackPhone" type="tel" autocomplete="tel" maxlength="25" required placeholder="+91 98765 43210"></label><label>Email address<input id="callbackEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label></div>'+
  '<label class="drop">'+icon('file')+'<strong>Choose photos or a PDF</strong><span>JPG, PNG, WebP or PDF · Up to 6 files, 10 MB each</span><input id="picker" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" multiple></label>'+
  '<div id="cardList"></div><div id="cardError" class="warn" role="alert"></div>'+
  '<div class="group"><label>Invitation language<select id="studioLang"><option>English</option><option>Malayalam</option><option>Both</option></select></label>'+
  '<label>Anything missing from the card? <span class="hint">Optional</span><textarea id="studioNote" maxlength="500" placeholder="Add a venue change, RSVP date or other instructions.">'+esc(studioNote)+'</textarea></label>'+
- '<p class="hint">Your files stay in this tab until you share them. Closing or refreshing clears them.</p>'+btn('handoff','Review callback request →','gold')+'</div>'
+ '<p class="hint">Your files stay on this device until you choose to save your request.</p>'+btn('handoff','Review callback request →','gold')+'</div>'
  const phone=el('callbackPhone'),email=el('callbackEmail')
  phone.value=callbackPhone
  email.value=callbackEmail
@@ -467,7 +467,8 @@ async function addCards(files){
  loadingFiles=false
  if(el('picker')){el('picker').value='';el('cardError').textContent=errors.join(' ');listCards()}
 }
-function handoff(){
+let callbackJob={}
+async function handoff(){
  const phone=el('callbackPhone'),email=el('callbackEmail')
  callbackPhone=phone.value.trim()
  callbackEmail=email.value.trim()
@@ -480,11 +481,77 @@ function handoff(){
  if(loadingFiles||!cards.length){el('cardError').textContent=loadingFiles?'Checking files…':'Choose at least one photo or PDF.';el('cardError').scrollIntoView({block:'center'});return}
  const files=cards.map(c=>c.file)
  const text=['Hi Churul! Please call me back and walk me through creating my '+current()[1]+' invitation using my card.', 'Phone: '+number, 'Email: '+callbackEmail, 'Language: '+requestedLanguage,studioNote.trim()].filter(Boolean).join('\n')
- const share=!!navigator.canShare?.({files,text})
- popup('Review your <em>request.</em>','<p>'+esc(current()[1])+' · '+requestedLanguage+'</p><div class="box review">'+files.map(x=>esc(x.name)).join('<br>')+'</div><p class="callbackText">'+esc(text)+'</p>'+
- (share?'<p>Choose WhatsApp and send the files to Churul at +91 90748 05151. Check that your contact details and card are included before sending.</p><button class="gold" id="sendFiles">Share files from this device</button>':'')+
- '<p id="shareHint">The WhatsApp link opens a message only. Attach the '+(files.length===1?'file':'files')+' manually in the chat before sending.</p><a class="'+(share?'line':'gold')+'" href="https://wa.me/919074805151?text='+encodeURIComponent(text)+'" target="_blank" rel="noopener noreferrer">Open Churul on WhatsApp →</a><p class="hint">Nothing has been sent yet. Send the message and your card on WhatsApp to request your callback.</p>')
- if(share)el('sendFiles').onclick=async()=>{try{await navigator.share({files,text})}catch(err){if(err.name!=='AbortError')el('shareHint').textContent='File sharing is unavailable. Please attach your card manually in WhatsApp.'}}
+ const info={phone:number,email:callbackEmail,lang:requestedLanguage,design:current()[1],notes:studioNote.trim(),consent:'callback-v1',files:files.map(f=>({size:f.size,mime:f.type}))}
+ const signature=JSON.stringify([info,cards.map(c=>c.url)])
+ if(signature!==callbackJob.signature)callbackJob={signature,id:crypto.randomUUID(),next:0,saved:false}
+ const job=callbackJob,ref=job.id.slice(0,8).toUpperCase()
+ const wa=msg=>'https://wa.me/919074805151?text='+encodeURIComponent(msg)
+ const previews=cards.map(({url,file,pdf})=>'<a class="attachment" href="'+url+'" target="_blank" rel="noopener">'+(pdf?'<b>PDF</b>':'<img src="'+url+'" alt="">')+'<span>'+esc(file.name)+'</span></a>').join('')
+ popup('Review your <em>request.</em>',`<div class="reviewCards">${previews}</div>
+ <div class="box callbackText"><b>${esc(info.design)} · ${esc(info.lang)}</b>
+${esc(number)}
+${esc(info.email)}${info.notes?'\n'+esc(info.notes):''}</div>
+ <div id="callbackResult" class="group" aria-live="polite"></div>
+ <a class="line" id="chatCallback" target="_blank" rel="noopener noreferrer">Open Churul on WhatsApp →</a>`)
+ const result=el('callbackResult'),chat=el('chatCallback')
+ const done=()=>{
+   result.innerHTML='<b>Request saved · '+ref+'</b><p>Your invitation and contact details are with Churul. We’ll call you back. You don’t need to resend the files.</p>'
+   chat.onclick=null
+   chat.href=wa('Hi Churul! I’ve saved my callback request '+ref+'.')
+ }
+ if(job.saved)return done()
+ chat.href=wa(text)
+ chat.hidden=true
+ result.textContent='Checking availability…'
+ let config
+ try{
+   config=await (await fetch('/api/orders',{cache:'no-store',signal:AbortSignal.timeout(8000)})).json()
+   if(!config.configured)throw Error()
+   const check=await fetch(config.url+'/rest/v1/rpc/churul_callback_ready',{method:'POST',headers:{apikey:config.key,'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(8000)})
+   if(!check.ok||await check.json()!==true)throw Error()
+ }catch{
+   chat.hidden=false
+   result.textContent='Online saving is unavailable. To request a callback, open WhatsApp and attach your invitation before sending.'
+   return
+ }
+ chat.hidden=false
+ result.innerHTML='<p class="hint">Both buttons save your invitation and contact details with Churul for a callback. WhatsApp is optional.</p><p id="uploadState" role="status"></p><button class="gold" id="sendCallback">Save & request a callback</button>'
+ const button=el('sendCallback'),state=el('uploadState')
+ chat.onclick=async e=>{
+   e.preventDefault()
+   await button.onclick()
+   if(job.saved)location.assign(chat.href)
+ }
+ button.onclick=async()=>{
+   if(button.disabled)return
+   button.disabled=true;chat.hidden=true
+   const close=$('.x')
+   close.disabled=true
+   modal.oncancel=e=>e.preventDefault()
+   try{
+     state.textContent='Connecting…'
+
+     for(;job.next<files.length;job.next++){
+       state.textContent='Saving invitation '+(job.next+1)+' of '+files.length+'…'
+       const payload=await new Promise((resolve,reject)=>{
+         const reader=new FileReader()
+         reader.onload=()=>resolve(reader.result.split(',')[1])
+         reader.onerror=reject
+         reader.readAsDataURL(files[job.next])
+       })
+       const r=await fetch(config.url+'/rest/v1/rpc/churul_callback',{method:'POST',headers:{apikey:config.key,'Content-Type':'application/json'},body:JSON.stringify({rid:job.id,info,position_index:job.next,payload}),signal:AbortSignal.timeout(90000)})
+       if(!r.ok)throw Error()
+       const status=await r.json()
+       if(status==='saved'){job.saved=true;done();return}
+       if(status!=='pending'||job.next===files.length-1)throw Error()
+     }
+   }catch{
+     chat.onclick=null
+     result.querySelector('.hint').hidden=true
+     state.textContent='We couldn’t confirm your request. Retry or open WhatsApp and attach your card manually.'
+     button.disabled=false;button.textContent='Retry saving'
+   }finally{chat.hidden=false;close.disabled=false;modal.oncancel=null}
+ }
 }
 el('chooser').onclick=()=>switchRoute('start')
 el('start').onclick=e=>{

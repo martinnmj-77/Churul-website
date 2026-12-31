@@ -76,8 +76,31 @@ function render(){
  if(!list.length)$('rows').append(el('p',orders.length?'No matching enquiries.':'New enquiries will appear here.'))
  for(const o of list){
    const d=o.details,card=el('details'),head=el('summary'),lines=el('dl'),actions=el('div')
-   head.append(el('strong',d.a+' & '+d.b),el('span',d.design),el('span',d.date),el('b',o.stage+' · '+o.payment))
+   head.append(el('strong',d.kind==='callback'?'Callback request':d.a+' & '+d.b),el('span',d.design),el('span',d.kind==='callback'?d.phone:d.date),el('b',o.stage+' · '+o.payment))
    for(const [label,value] of [['Reference',ref(o)],['Received',stamp(o.created_at)+' IST'],['WhatsApp',d.phone],['Email',d.email],['Venue',d.venue],['Language',d.lang],['Opening film',opening(d)[0]],['Requests',opening(d)[1]]])lines.append(el('dt',label),el('dd',value||'—'))
+   if(d.kind==='callback'){
+     const files=el('dd')
+     lines.append(el('dt','Invitation'),files)
+     d.files.forEach(({mime},i)=>{
+       const download=el('button','Download card '+(i+1))
+       files.append(download)
+       download.onclick=async()=>{
+         download.disabled=true
+         const mine=generation
+         try{
+           const encoded=await rpc('attachment',{rid:o.id,position_index:i})
+           if(!encoded||mine!==generation)return
+           const raw=atob(encoded),bytes=new Uint8Array(raw.length)
+           for(let j=0;j<raw.length;j++)bytes[j]=raw.charCodeAt(j)
+           const a=el('a')
+           a.download='Card-'+ref(o)+'-'+(i+1)+'.'+mime.split('/')[1]
+           a.href=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}))
+           a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+         }catch{say('Could not download the card. Sign in again or retry.')}
+         finally{download.disabled=false}
+       }
+     })
+   }
    actions.className='actionsRow'
    function field(label,values,value){
      const wrap=el('label',label),select=el('select');options(select,values,value);wrap.append(select);actions.append(wrap);return select
