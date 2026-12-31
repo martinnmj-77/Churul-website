@@ -530,7 +530,7 @@ ${esc(info.email)}${info.notes?'\n'+esc(info.notes):''}</div>
    return
  }
  chat.hidden=false
- result.innerHTML='<p class="hint">Both buttons save your invitation and contact details with Churul for a callback. WhatsApp is optional.</p><p id="uploadState" role="status"></p><button class="gold" id="sendCallback">Save & request a callback</button>'
+ result.innerHTML='<p id="uploadState" role="status"></p><button class="gold" id="sendCallback">Save & request a callback</button>'
  const button=el('sendCallback'),state=el('uploadState')
  chat.onclick=async e=>{
    e.preventDefault()
@@ -568,7 +568,6 @@ ${esc(info.email)}${info.notes?'\n'+esc(info.notes):''}</div>
      }
    }catch{
      chat.onclick=null
-     result.querySelector('.hint').hidden=true
      state.textContent='We couldn’t confirm your request. Retry or open WhatsApp and attach your card manually.'
      button.disabled=false;button.textContent='Retry saving'
    }finally{chat.hidden=false;close.disabled=false;modal.oncancel=null}
