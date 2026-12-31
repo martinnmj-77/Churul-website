@@ -86,3 +86,18 @@ body:has(dialog[open]){overflow:hidden}
  #toggleFilms{font-size:12px;padding:9px 11px}
  .filmHead h2{font-size:21px}
 }
+.envelopeHelp{display:flex;align-items:center;gap:clamp(24px,4vw,62px);margin-top:26px;padding:32px clamp(24px,4vw,56px);border:1px solid var(--glass-edge);border-radius:24px;background:radial-gradient(ellipse at bottom left,#d9ab5824,transparent 65%),var(--glass);box-shadow:var(--glass-lip),var(--glass-shadow)}
+.helpArt{position:relative;flex:none;width:156px;height:132px}
+.helpArt img{position:absolute;top:0;left:50%;width:74px;aspect-ratio:9/16;object-fit:cover;border:1px solid #efce89aa;border-radius:9px;box-shadow:0 8px 18px #020a194d;transform:translateX(-50%);z-index:1}
+.helpArt img:first-child{transform:translate(-94%,6%) rotate(-15deg);z-index:0}
+.helpArt img:last-child{transform:translate(-6%,6%) rotate(15deg);z-index:0}
+#helpTitle{font:700 clamp(30px,3vw,42px)/1.1 Man;letter-spacing:-.045em;margin:0;text-align:inherit}
+#helpTitle em{font:italic 1.1em/1 Ser,serif;color:var(--gold);letter-spacing:0}
+.envelopeHelp p{font:500 16px/1.55 Man;color:var(--muted);max-width:44ch;margin:10px 0 0}
+.envelopeHelp .gold{flex:none;margin-left:auto;align-items:center}
+@media(max-width:830px){
+ .envelopeHelp{flex-direction:column;text-align:center;padding:28px 18px;gap:20px}
+ .envelopeHelp .gold{margin:0}
+ .envelopeHelp p{font-size:15px}
+ .helpArt{height:116px}.helpArt img{width:60px}
+}
