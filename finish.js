@@ -100,6 +100,7 @@
  document.querySelectorAll('main h2,main article,.wrap>small,.panel>div>small,.ft-intro small,#questions summary').forEach(el=>observer.observe(el))
  if(!location.hash||location.hash==='#top'){
    const hero=document.querySelector('.hero')
+   if(!hero)return
    reveal(hero.querySelector('.kicker'))
    reveal(hero.querySelector('h1'),55,true)
    reveal(hero.querySelector('em'),170,true)

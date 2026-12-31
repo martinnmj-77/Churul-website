@@ -91,3 +91,21 @@ try {
     console.log('Built demo',key)
   }
 } finally {rmSync(scratch,{force:true,recursive:true})}
+
+// Only the rendered viewers and the active opening belong in the public output.
+for(const file of ['templates/viewer.html','demos/ivory/envelope.mp4','demos/ivory/envelope.webm']){
+  rmSync('dist/'+file,{force:true})
+}
+function guardPages(dir){
+  for(const entry of readdirSync(dir,{withFileTypes:true})){
+    const path=dir+'/'+entry.name
+    if(entry.isDirectory())guardPages(path)
+    else if(entry.name.endsWith('.html')){
+      const tags='<link rel="stylesheet" href="/media-guard.css"><script defer src="/media-guard.js"></script>'
+      const html=read(path)
+      if(!/<title>/i.test(html))throw Error('Missing title in '+path)
+      writeFileSync(path,html.replace(/<title>/i,tags+'<title>'))
+    }
+  }
+}
+guardPages('dist')

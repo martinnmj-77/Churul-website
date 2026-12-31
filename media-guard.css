@@ -1,0 +1,5 @@
+img,video,audio,canvas,svg,picture,#envelope,.zoomArt,.introFilm,.scene,.phoneGlass,#world{
+ -webkit-touch-callout:none;
+ -webkit-user-drag:none;
+}
+img,video,canvas,svg,picture{-webkit-user-select:none;user-select:none}
