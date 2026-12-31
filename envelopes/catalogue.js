@@ -82,3 +82,44 @@ const introPicker=(()=>{
  window.addEventListener('envelopechange',update)
  render()
 })()
+
+;(()=>{
+ const tiles=[...document.querySelectorAll('.filmTile')]
+ const viewer=document.querySelector('#filmViewer'), player=viewer.querySelector('video')
+ const toggle=document.querySelector('#toggleFilms')
+ const visible=new Set()
+ let paused=matchMedia('(prefers-reduced-motion: reduce)').matches||!!navigator.connection?.saveData
+ function sync(){
+   toggle.textContent=paused?'Play previews':'Pause previews'
+   for(const tile of tiles){
+     const clip=tile.querySelector('video')
+     if(paused||document.hidden||viewer.open||!visible.has(tile))clip.pause()
+     else if(clip.paused)clip.play().catch(()=>{})
+   }
+ }
+ const observer=new IntersectionObserver(entries=>{
+   for(const e of entries){
+     if(e.intersectionRatio>=.35)visible.add(e.target)
+     else visible.delete(e.target)
+   }
+   sync()
+ },{threshold:[0,.35]})
+ for(const tile of tiles){
+   observer.observe(tile)
+   tile.onclick=()=>{
+     const clip=tile.querySelector('video')
+     player.src=clip.src
+     player.poster=clip.poster
+     player.muted=true
+     viewer.setAttribute('aria-label',tile.getAttribute('aria-label'))
+     viewer.showModal()
+     sync()
+     player.play().catch(()=>{})
+   }
+ }
+ viewer.querySelector('button').onclick=()=>viewer.close()
+ viewer.addEventListener('close',()=>{player.pause();player.removeAttribute('src');player.load();sync()})
+ toggle.onclick=()=>{paused=!paused;sync()}
+ document.addEventListener('visibilitychange',sync)
+ sync()
+})()

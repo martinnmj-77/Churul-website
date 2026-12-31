@@ -15,7 +15,20 @@
 <a id="return" href="/#designs">← Back to invitations</a>
 <div class="catTitle"><small>THE CHURUL COLLECTION</small>
 <h1>Choose your <em>envelope.</em></h1>
-<p>Preview the artwork, then select a design for your invitation. You can choose the opening film separately.</p></div>
+<p>Watch the sample openings, then choose an envelope below.</p></div>
+<div class="filmHead"><h2>Envelopes in <em>motion.</em></h2><button id="toggleFilms" type="button">Pause previews</button></div>
+<div class="filmRow" role="group" aria-label="Animated envelope examples">
+<button class="filmTile" aria-label="Watch Navy wax seal and palace garden"><video muted loop playsinline preload="none" poster="envelopes/films/1.webp" src="envelopes/films/1.mp4"></video><span aria-hidden="true"></span></button>
+<button class="filmTile" aria-label="Watch Powder blue curtains"><video muted loop playsinline preload="none" poster="envelopes/films/2.webp" src="envelopes/films/2.mp4"></video><span aria-hidden="true"></span></button>
+<button class="filmTile" aria-label="Watch Embroidered floral bow"><video muted loop playsinline preload="none" poster="envelopes/films/3.webp" src="envelopes/films/3.mp4"></video><span aria-hidden="true"></span></button>
+<button class="filmTile" aria-label="Watch Watercolour coastal envelope"><video muted loop playsinline preload="none" poster="envelopes/films/4.webp" src="envelopes/films/4.mp4"></video><span aria-hidden="true"></span></button>
+<button class="filmTile" aria-label="Watch Pearl curtains and garden aisle"><video muted loop playsinline preload="none" poster="envelopes/films/5.webp" src="envelopes/films/5.mp4"></video><span aria-hidden="true"></span></button>
+<button class="filmTile" aria-label="Watch Ivory lace ribbon"><video muted loop playsinline preload="none" poster="envelopes/films/6.webp" src="envelopes/films/6.mp4"></video><span aria-hidden="true"></span></button>
+</div>
+<dialog id="filmViewer" aria-label="Animated envelope preview">
+<button type="button" aria-label="Close video" autofocus>×</button>
+<video playsinline muted controls controlslist="nodownload" loop></video>
+</dialog>
 <div class="tools"><div id="tones" role="group" aria-label="Filter by colour"></div><input id="find" type="search" aria-label="Find by name or colour" placeholder="Search by name or colour"></div>
 <p id="result" role="status"></p>
 <div id="gallery"></div>
