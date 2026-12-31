@@ -1,6 +1,6 @@
 ;(()=>{
  const endpoint='/api/orders'
- const whatsapp=(design,id,intro,envelope)=>'https://wa.me/919074805151?text='+encodeURIComponent('Hello Churul, I’d like to discuss my wedding invitation enquiry '+id.slice(0,8).toUpperCase()+' ('+design+', '+intro+' intro'+(envelope?', envelope '+envelope.label:'')+'). Could you confirm availability and pricing?')
+ const whatsapp=(design,id,envelope)=>'https://wa.me/919074805151?text='+encodeURIComponent('Hello Churul, I’d like to discuss my wedding invitation enquiry '+id.slice(0,8).toUpperCase()+' ('+design+(envelope?', envelope '+envelope.label:'')+'). Could you confirm availability and pricing?')
  const config=()=>fetch(endpoint,{cache:'no-store',signal:AbortSignal.timeout(10000)}).then(async r=>{
    if(!r.ok)throw Error()
    return r.json()
@@ -34,7 +34,6 @@
    show(`<small>Churul · Wedding invitations</small><h3>Tell us about your day</h3>
    <form id="enquiry">
     <label class="wide">Invitation design<select name="design">${projects.map(p=>'<option>'+p[1]+'</option>').join('')}<option>Undecided</option></select></label>
-    <label class="wide">Opening film<select name="intro">${introPicker.names.map(n=>'<option>'+n+'</option>').join('')}</select></label>
     <div class="envField"><img alt="" hidden><label>Envelope artwork (optional)<select name="envelope"><option value="">Choose later</option>${envelopes.items.map(e=>'<option value="'+e.id+'">'+e.label+'</option>').join('')}</select></label></div>
     <a class="envLink wide" href="/envelopes/" target="_blank" rel="noopener">Browse envelopes in a new tab ↗</a>
     <label>Your name<input name="a" required maxlength="70" autocomplete="given-name"></label>
@@ -51,9 +50,6 @@
    </form>`)
    const form=$('#enquiry'),fields=form.elements,button=form.querySelector('button'),notice=form.querySelector('p')
    fields.design.value=design
-   fields.intro.value=introPicker.forDesign(index)
-   fields.design.onchange=()=>{if(index!=='')fields.intro.value=introPicker.forDesign(fields.design.selectedIndex)}
-   fields.intro.onchange=()=>introPicker.choose(fields.intro.value)
    function reflectSelection(){
      const item=envelopes.selected
      fields.envelope.value=item?.id||''
@@ -83,9 +79,8 @@
      if(/^91\d{10}$/.test(data.phone))data.phone='+'+data.phone
      if(!/^\+[1-9]\d{7,14}$/.test(data.phone)){notice.textContent='Enter a 10-digit Indian number or include the country code.';fields.phone.focus();return}
      if(!data.a||!data.b||!data.venue){notice.textContent='Please enter both names and the venue or city.';return}
-     const intro=data.intro;delete data.intro
      const envelope=envelopes.lookup(data.envelope);delete data.envelope
-     data.notes='Opening film: '+intro+'\n'+(envelope?'Envelope: '+envelope.label+'\n':'')+data.notes
+     data.notes=(envelope?'Envelope: '+envelope.label+'\n':'')+data.notes
      if(data.notes.length>1000){notice.textContent='Please shorten your notes a little.';return}
      const fingerprint=JSON.stringify(data)
      if(previous!==fingerprint){id=crypto.randomUUID();previous=fingerprint}
@@ -96,7 +91,7 @@
        const result=await r.json()
        if(!r.ok||result.id!==id)throw Error(result.error||'unavailable')
        if(!form.isConnected||!modal.open)return
-       const href=whatsapp(data.design,id,intro,envelope)
+       const href=whatsapp(data.design,id,envelope)
        show('<small>Enquiry '+id.slice(0,8).toUpperCase()+'</small><h3>Details saved</h3><p>We’ve received your enquiry. Continue on WhatsApp to discuss your invitation.</p><a class="gold" rel="noreferrer">Open WhatsApp</a>')
        content.querySelector('a').href=href
        location.assign(href)
