@@ -171,7 +171,7 @@ body:not([data-route=edit]) #stage:not(.big){align-self:start;top:32px}
 .method strong{font:750 21px/1.3 Man;letter-spacing:-.03em;display:block}
 .method span span{display:block;color:var(--muted);line-height:1.65;margin:7px 0 14px;font-weight:500}
 .method b{color:var(--gold);font-weight:700;font-size:13px}
-button.method:first-of-type,.method:hover,.drop.over,.drop:hover{border-color:var(--gold);background:radial-gradient(ellipse at left top,#deb76312,transparent 70%),var(--fill)}
+.method.contact,.method:hover,.drop.over,.drop:hover{border-color:var(--gold);background:radial-gradient(ellipse at left top,#deb76312,transparent 70%),var(--fill)}
 .method:hover{color:inherit;box-shadow:inset 0 0 0 1px var(--gold)}
 .drop{cursor:pointer;position:relative;border:1px dashed var(--gold);color:var(--gold);background:var(--fill);border-radius:18px;display:grid;place-items:center;gap:7px;padding:24px 10px;text-align:center}
 .drop strong{font-size:17px}
@@ -226,9 +226,9 @@ button.method:first-of-type,.method:hover,.drop.over,.drop:hover{border-color:va
  #lead{font-size:14px}
  body[data-route=upload] #mobile{display:none!important}
 }
-.contact{font:14px Man}
+.contact{position:relative;font:14px Man}
 .contact b{display:flex;gap:0 22px;flex-wrap:wrap;margin-block:-12px}
-.contact a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+.contact a,.contact button{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
 .contact a:hover,.contact a:focus-visible{text-decoration:underline;text-underline-offset:4px}
 body[data-route=start] main{padding-top:32px}
 #start .method{padding-block:18px;margin-bottom:12px}
@@ -243,3 +243,8 @@ body[data-route=start] main{padding-top:32px}
 .envelopeTools button{padding:10px 15px;font-size:13px;white-space:nowrap}
 #paper .chosenArt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #paper .envelope:has(.chosenArt) span{box-shadow:0 2px 14px #0005}
+.contact button:after{content:"";position:absolute;inset:0;border-radius:22px}
+.contact button:hover{text-decoration:underline;text-underline-offset:4px}
+.contact a{position:relative;z-index:1}
+.callbackFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:14px;margin-bottom:18px}
+.callbackText{white-space:pre-line;overflow-wrap:anywhere}

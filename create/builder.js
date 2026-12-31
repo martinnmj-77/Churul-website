@@ -391,6 +391,7 @@ function checkout(){
   el('brief').onclick=download
  }
 }
+let callbackPhone='',callbackEmail=''
 let route='start', cards=[], studioNote='', requestedLanguage='English', loadingFiles=false
 const icons={
  chat:'<path d="M21 11.5a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11.5Z"/><path d="M8 11.5h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.5"/>',
@@ -412,21 +413,26 @@ function switchRoute(to){
    if(to==='start'){
      const resume=!!read(key)
      el('start').innerHTML='<div class="eyebrow">INVITATION BUILDER</div><h1>How would you like<br>to <em>begin?</em></h1><p id="lead">Choose how to share your wedding details with us.</p>'+
+     '<section class="method contact"><i>'+icon('chat')+'</i><span><strong>Let Churul call me</strong><span>Upload your invitation card and add your phone number and email. We’ll call you back and walk you through each step.</span><b><button type="button" data-do="upload">Upload my card →</button><a href="https://wa.me/919074805151?text='+encodeURIComponent('Hi Churul! Could you help me create my wedding invitation?')+'" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="tel:+919074805151">Call us</a></b></span></section>'+
      '<button class="method" data-do="self"><i>'+icon('write')+'</i><span><strong>Fill it in myself</strong><span>Add your names, wedding date, events and venues. Choose an envelope, personalise the wording and set up RSVPs.</span><b>'+(resume?'Continue my draft':'Start building')+' →</b></span></button>'+
-     '<button class="method" data-do="upload"><i>'+icon('upload')+'</i><span><strong>Upload my invitation</strong><span>Already have a printed card? Share a photo or PDF and we’ll fill in the details for you. You’ll review them before we publish.</span><b>Let Churul help →</b></span></button>'+
-     '<section class="method contact"><i>'+icon('chat')+'</i><span><strong>Message or call us</strong><span>We’ll walk you through every step of creating your invitation.</span><b><a href="https://wa.me/919074805151?text='+encodeURIComponent('Hi Churul! Could you walk me through setting up my wedding invitation step by step?')+'" target="_blank" rel="noopener noreferrer">Message on WhatsApp →</a><a href="tel:+919074805151">Call us →</a></b></span></section>'+
      '<p class="hint">The black canvas is a layout mockup. Your finished invitation will use your chosen design.</p>'
    }else uploadScreen()
  }
  window.scrollTo(0,0)
 }
 function uploadScreen(){
- el('start').innerHTML='<div class="eyebrow">STUDIO ASSISTANCE</div><h1>Share your <em>card.</em></h1><p id="lead">Include every printed side, with the names, dates, times and venues clearly visible. We’ll prepare a draft for your approval.</p>'+
+ el('start').innerHTML='<div class="eyebrow">STUDIO ASSISTANCE</div><h1>Request a <em>callback.</em></h1><p id="lead">Add your contact details and a clear photo or PDF of each side of your card. Send your request on WhatsApp and we’ll call you back.</p>'+
+ '<div class="callbackFields"><label>Phone number<input id="callbackPhone" type="tel" autocomplete="tel" maxlength="25" required placeholder="+91 98765 43210"></label><label>Email address<input id="callbackEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label></div>'+
  '<label class="drop">'+icon('file')+'<strong>Choose photos or a PDF</strong><span>JPG, PNG, WebP or PDF · Up to 6 files, 10 MB each</span><input id="picker" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" multiple></label>'+
  '<div id="cardList"></div><div id="cardError" class="warn" role="alert"></div>'+
  '<div class="group"><label>Invitation language<select id="studioLang"><option>English</option><option>Malayalam</option><option>Both</option></select></label>'+
  '<label>Anything missing from the card? <span class="hint">Optional</span><textarea id="studioNote" maxlength="500" placeholder="Add a venue change, RSVP date or other instructions.">'+esc(studioNote)+'</textarea></label>'+
- '<p class="hint">Your files stay in this tab until you share them. Closing or refreshing clears them.</p>'+btn('handoff','Review & share →','gold')+'</div>'
+ '<p class="hint">Your files stay in this tab until you share them. Closing or refreshing clears them.</p>'+btn('handoff','Review callback request →','gold')+'</div>'
+ const phone=el('callbackPhone'),email=el('callbackEmail')
+ phone.value=callbackPhone
+ email.value=callbackEmail
+ phone.oninput=()=>{callbackPhone=phone.value;phone.setCustomValidity('')}
+ email.oninput=()=>{callbackEmail=email.value;email.setCustomValidity('')}
  el('studioLang').value=requestedLanguage
  el('studioLang').onchange=e=>requestedLanguage=e.target.value
  el('studioNote').oninput=e=>studioNote=e.target.value
@@ -462,13 +468,22 @@ async function addCards(files){
  if(el('picker')){el('picker').value='';el('cardError').textContent=errors.join(' ');listCards()}
 }
 function handoff(){
+ const phone=el('callbackPhone'),email=el('callbackEmail')
+ callbackPhone=phone.value.trim()
+ callbackEmail=email.value.trim()
+ let number=callbackPhone.replace(/[ ().-]/g,'')
+ if(/^[6-9]\d{9}$/.test(number))number='+91'+number
+ if(/^91\d{10}$/.test(number))number='+'+number
+ phone.setCustomValidity(/^\+[1-9]\d{7,14}$/.test(number)?'':'Enter a 10-digit Indian mobile number or include your country code.')
+ email.setCustomValidity(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(callbackEmail)?'':'Enter a valid email address.')
+ if(!phone.reportValidity()||!email.reportValidity())return
  if(loadingFiles||!cards.length){el('cardError').textContent=loadingFiles?'Checking files…':'Choose at least one photo or PDF.';el('cardError').scrollIntoView({block:'center'});return}
  const files=cards.map(c=>c.file)
- const text='Hi Churul! Please fill in my '+current()[1]+' invitation from my printed card. Language: '+requestedLanguage+'. '+studioNote.trim()
+ const text=['Hi Churul! Please call me back and walk me through creating my '+current()[1]+' invitation using my card.', 'Phone: '+number, 'Email: '+callbackEmail, 'Language: '+requestedLanguage,studioNote.trim()].filter(Boolean).join('\n')
  const share=!!navigator.canShare?.({files,text})
- popup('Review & <em>share.</em>','<p>'+esc(current()[1])+' · '+requestedLanguage+'</p><div class="box review">'+files.map(x=>esc(x.name)).join('<br>')+'</div><p>'+esc(text)+'</p>'+
- (share?'<p>Choose WhatsApp and send the files to Churul at +91 90748 05151. Check the attachments before sending.</p><button class="gold" id="sendFiles">Share files from this device</button>':'')+
- '<p id="shareHint">The WhatsApp link opens a message only. Attach the '+(files.length===1?'file':'files')+' manually in the chat before sending.</p><a class="'+(share?'line':'gold')+'" href="https://wa.me/919074805151?text='+encodeURIComponent(text)+'" target="_blank" rel="noopener noreferrer">Open Churul on WhatsApp →</a><p class="hint">Nothing has been sent yet. Churul will confirm your quote and prepare the draft after receiving your card.</p>')
+ popup('Review your <em>request.</em>','<p>'+esc(current()[1])+' · '+requestedLanguage+'</p><div class="box review">'+files.map(x=>esc(x.name)).join('<br>')+'</div><p class="callbackText">'+esc(text)+'</p>'+
+ (share?'<p>Choose WhatsApp and send the files to Churul at +91 90748 05151. Check that your contact details and card are included before sending.</p><button class="gold" id="sendFiles">Share files from this device</button>':'')+
+ '<p id="shareHint">The WhatsApp link opens a message only. Attach the '+(files.length===1?'file':'files')+' manually in the chat before sending.</p><a class="'+(share?'line':'gold')+'" href="https://wa.me/919074805151?text='+encodeURIComponent(text)+'" target="_blank" rel="noopener noreferrer">Open Churul on WhatsApp →</a><p class="hint">Nothing has been sent yet. Send the message and your card on WhatsApp to request your callback.</p>')
  if(share)el('sendFiles').onclick=async()=>{try{await navigator.share({files,text})}catch(err){if(err.name!=='AbortError')el('shareHint').textContent='File sharing is unavailable. Please attach your card manually in WhatsApp.'}}
 }
 el('chooser').onclick=()=>switchRoute('start')
