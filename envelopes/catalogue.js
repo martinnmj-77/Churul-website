@@ -13,8 +13,15 @@ const introPicker=(()=>{
    $('#return').textContent='← Back to '+projects[index][1]
    bar.querySelector('a').dataset.order=index
  }
- let tone='All',list=[],current
- for(const t of ['All',...new Set(envelopes.items.map(e=>e.tone))]){
+ const traditions={
+   Hindu:new Set(['70','72','73','74','75','76','77','78','79','89','90','91','92','93','94','95','96','97','98','99','101']),
+   Muslim:new Set(['39','57','82','83','85','86','87','88'])
+ }
+ let tradition='All designs',tone='All colours',list=[],current
+ for(const btn of $('#traditions').children){
+   btn.onclick=()=>{tradition=btn.textContent;render()}
+ }
+ for(const t of ['All colours',...new Set(envelopes.items.map(e=>e.tone))]){
    const btn=document.createElement('button')
    btn.textContent=t
    btn.onclick=()=>{tone=t;render()}
@@ -22,9 +29,10 @@ const introPicker=(()=>{
  }
  function render(){
    const term=$('#find').value.trim().toLowerCase()
-   list=envelopes.items.filter(e=>(tone==='All'||e.tone===tone)&&(e.label+' '+e.tone).toLowerCase().includes(term))
+   for(const b of $('#traditions').children)b.setAttribute('aria-pressed',String(tradition===b.textContent))
+   list=envelopes.items.filter(e=>(tradition==='All designs'||traditions[tradition].has(e.id))&&(tone==='All colours'||e.tone===tone)&&(e.label+' '+e.tone).toLowerCase().includes(term))
    for(const b of $('#tones').children)b.setAttribute('aria-pressed',String(tone===b.textContent))
-   $('#result').textContent=list.length?list.length+(list.length===1?' envelope':' envelopes'):'No matching envelopes. Try another colour or name.'
+   $('#result').textContent=list.length?list.length+(list.length===1?' envelope':' envelopes'):'No matching envelopes. Try another filter or search term.'
    $('#reset').hidden=!!list.length
    grid.innerHTML=list.map(e=>`<article data-id="${e.id}"><button class="zoomArt" aria-label="Preview ${e.label}"><img loading="lazy" decoding="async" src="${e.src}" alt="${e.name}"><span>View</span></button>
    <div class="itemFoot"><div><h2>${e.name}</h2></div></div></article>`).join('')
@@ -76,7 +84,7 @@ const introPicker=(()=>{
  }
  $('#remove').onclick=()=>envelopes.select('')
  $('#find').oninput=render
- $('#reset').onclick=()=>{tone='All';$('#find').value='';render()}
+ $('#reset').onclick=()=>{tradition='All designs';tone='All colours';$('#find').value='';render()}
  window.addEventListener('envelopechange',update)
  render()
 })()
