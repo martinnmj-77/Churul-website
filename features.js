@@ -4,33 +4,13 @@
  const stage=one('.ft-stage'), track=one('.ft-track'), screen=one('.ft-screen')
  const tabs=all('.ft-nav button'), panels=all('.ft-step'), fields=all('input')
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
- let step=-1, selected=0, family=0, nearby=false
+ let step=-1, family=0, nearby=false
  const values=()=>fields.map(f=>f.value.trim()||f.defaultValue)
  const press=(buttons,index)=>buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===index)))
- const samples=[0,1,2]
  const families=[['Mary','Wedding · Sadhya · Reception','We’ll join you for the wedding and lunch!'],['Thomas','Reception','Looking forward to the evening!']]
  const counts=[2,2,0], base=[146,132,186]
  const events=['Wedding','Sadhya','Reception']
  const setCaption=text=>one('.ft-caption').textContent=text
- one('.ft-projects').innerHTML=samples.map(i=>`<button aria-pressed="${i===0}"><img loading="lazy" src="${projects[i][0]}.webp" alt=""><span>${projects[i][2]} &amp; ${projects[i][3]}<small>${projects[i][1]}</small></span><i aria-hidden="true">▶</i></button>`).join('')
- const cards=all('.ft-projects button')
- function opening(manual=false){
-   const i=selected
-   press(cards,i)
-   setCaption(projects[i][1])
-   screen.innerHTML=scene(i)
-   const panel=screen.firstElementChild
-   if(!nearby||(!manual&&(reduce.matches||navigator.connection?.saveData||i!==0)))return
-   const v=document.createElement('video')
-   v.muted=true;v.playsInline=true;v.preload='none'
-   v.src=projects[i][0]+'.mp4'
-   panel.prepend(v)
-   v.onplaying=()=>panel.classList.add('playing')
-   v.ontimeupdate=()=>panel.classList.toggle('showTitle',v.currentTime>(i===0?6.25:4.65))
-   v.onended=()=>{panel.classList.add('showTitle');if(i===1)v.remove()}
-   v.play().catch(()=>v.remove())
- }
- cards.forEach((b,i)=>b.onclick=()=>{selected=i;opening(true)})
  function dashboard(){
    setCaption('IVORY HEIRLOOM')
    screen.innerHTML=scene(0)
@@ -83,26 +63,24 @@
    if(i===step)return
    step=i;root.dataset.step=i
    press(tabs,i);panels.forEach((p,j)=>p.hidden=i!==j)
-   screen.querySelector('video')?.pause()
    if(!reduce.matches)screen.animate([{opacity:.4,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320})
-   ;[opening,dashboard,chat,analytics][i]()
+   ;[dashboard,chat,analytics][i]()
  }
  const offset=()=>parseFloat(getComputedStyle(stage).top)||0
  const distance=()=>Math.max(0,track.offsetHeight-stage.offsetHeight)
  function follow(){
    const d=distance(),top=track.getBoundingClientRect().top
-   if(d>1)change(Math.max(0,Math.min(3,Math.floor((offset()-top)*4/d))))
+   if(d>1)change(Math.max(0,Math.min(tabs.length-1,Math.floor((offset()-top)*tabs.length/d))))
  }
  tabs.forEach((b,i)=>b.onclick=()=>{
    const d=distance()
-   if(d>1)window.scrollTo({top:scrollY+track.getBoundingClientRect().top-offset()+(i+.5)*d/4,behavior:'instant'})
+   if(d>1)window.scrollTo({top:scrollY+track.getBoundingClientRect().top-offset()+(i+.5)*d/tabs.length,behavior:'instant'})
    change(i)
  })
  change(0)
  new IntersectionObserver(([entry])=>{
    nearby=entry.isIntersecting
-   if(nearby){follow();if(step===0)opening()}
-   else screen.querySelector('video')?.pause()
+   if(nearby)follow()
  },{threshold:0.08}).observe(stage)
  let queued=false
  function update(){
