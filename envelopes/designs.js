@@ -81,8 +81,36 @@ const envelopes=(()=>{
  ['101','Watercolour Lotus Om','Ivory'],
  ['102','Blue Lace Monogram','Blue'],
  ['103','Botanical Ribbon','Ivory'],
- ['104','Burgundy Lace Crest','Burgundy']
- ].map(([id,name,tone])=>({id,name,tone,label:name,src:'/envelopes/art/'+id+'.webp'}))
+ ['104','Burgundy Lace Crest','Burgundy'],
+ ['106','Palace Arch Curtains','Ivory','105'],
+ ['108','Pearl Cascade Curtains','Ivory','107'],
+ ['109','Powder Blue Seashell','Blue'],
+ ['110','Ivory Ginkgo','Ivory'],
+ ['111','Dusty Blue Wildflower','Blue'],
+ ['112','Golden Sprig','Ivory'],
+ ['113','Blush Magnolia','Blush'],
+ ['114','Blush Floral Gatefold','Blush'],
+ ['115','Ivory Lily Ribbon','Ivory'],
+ ['116','Golden Sun Linen','Ivory'],
+ ['117','Opalescent Petals','Ivory'],
+ ['118','Oxblood Lace','Burgundy'],
+ ['119','Lavender Pearl Bow','Purple'],
+ ['120','Silver Jasmine','Green'],
+ ['121','Burgundy Rose Seal','Burgundy'],
+ ['122','Ivory Arch Bow','Ivory'],
+ ['124','Rose Brocade','Blush'],
+ ['125','Mocha Jewel','Brown'],
+ ['126','Forest Gold Damask','Green'],
+ ['127','Pearl Grey Orchid','Ivory'],
+ ['128','Embroidered Wisteria','Ivory'],
+ ['129','Bronze Damask Seal','Ivory'],
+ ['130','Champagne Satin Band','Ivory'],
+ ['131','Charcoal Feather','Black'],
+ ['132','Powder Blue Chiffon','Blue'],
+ ['134','Ivory Botanical Seal','Ivory'],
+ ['135','Gilded Scallop','Ivory'],
+ ['136','Ornate Navy Seal','Blue']
+ ].map(([id,name,tone,open])=>({id,name,tone,label:name,src:'/envelopes/art/'+id+'.webp',openSrc:open&&'/envelopes/art/'+open+'.webp'}))
  const key='churul-envelope'
  let selected
  const lookup=id=>items.find(e=>e.id===id)

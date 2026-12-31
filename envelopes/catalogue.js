@@ -46,6 +46,16 @@ const introPicker=(()=>{
  }
  function preview(item){
    current=item
+   const toggle=$("#curtainView")
+   toggle.hidden=!item.openSrc
+   toggle.textContent="Open curtains"
+   let opened=false
+   toggle.onclick=()=>{
+     opened=!opened
+     $(".artView img").src=opened?item.openSrc:item.src
+     $(".artView img").alt=item.name+(opened?", open":"")
+     toggle.textContent=opened?"Close curtains":"Open curtains"
+   }
    $('.artView img').src=item.src
    $('.artView img').alt=item.name
    $('#artName').textContent=item.label
