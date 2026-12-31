@@ -239,3 +239,7 @@ body[data-route=start] main{padding-top:32px}
  body[data-route=start] #mobile{position:static;transform:none;margin:18px auto}
 }
 @media(max-width:740px){body[data-route=start] main{padding-bottom:0}}
+.envelopeTools{align-items:center;flex-wrap:wrap;gap:8px}
+.envelopeTools button{padding:10px 15px;font-size:13px;white-space:nowrap}
+#paper .chosenArt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#paper .envelope:has(.chosenArt) span{box-shadow:0 2px 14px #0005}

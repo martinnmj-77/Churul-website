@@ -8,7 +8,7 @@ const designs=[
  ['palace','Palace by the Lake','Aarohi','Kabir','Udaipur','136',['Wedding','Sangeet','Haldi','Sadhya','Mehndi','Reception'],'palace-by-the-lake']]
 const steps=['Couple','Events','Envelope','Personalise','RSVP','Review']
 const headings=['Let’s begin with <em>you two.</em>','Your <em>celebrations.</em>','Choose an <em>envelope.</em>','Make it <em>personal.</em>','Who’s <em>coming?</em>','One last <em>look.</em>']
-const intros=['Enter your names as you’d like guests to see them. Your invitation updates as you type.','Start with your main ceremony. Add a separate card for each celebration.','Line drawings show the colour and fold only. Choose a design by name or request a custom envelope.','Add your own words, a photograph and a soundtrack. All of these are optional.','Choose what guests can tell you. Try the form in the preview without sending a reply.','Open your invitation and scroll through it as a guest. Check the spelling, dates and venues before requesting a quote.']
+const intros=['Enter your names as you’d like guests to see them. Your invitation updates as you type.','Start with your main ceremony. Add a separate card for each celebration.','Choose an envelope here or explore the full catalogue. Your selection will bring you back to this step.','Add your own words, a photograph and a soundtrack. All of these are optional.','Choose what guests can tell you. Try the form in the preview without sending a reply.','Open your invitation and scroll through it as a guest. Check the spelling, dates and venues before requesting a quote.']
 const form=el('form'),paper=el('paper'),audio=el('audio'),stage=el('stage'),modal=el('dialog')
 const key='churul-builder-mock-v2',today=new Date(Date.now()+19800000).toISOString().slice(0,10)
 function read(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
@@ -78,17 +78,18 @@ function events(){
 const groups={Hindu:'70 72 73 74 75 76 77 78 79 89 90 91 92 93 94 95 96 97 98 99 101',Muslim:'39 57 82 83 85 86 87 88'}
 function gallery(){
  let pool=mode==='Recommended'?['115 33 02 63 06 110 38 127','86 82 83 85 87 88 57 39','136 56 58 25 91 69 26 94'][d.design].split(' ').map(envelopes.lookup):envelopes.items
+ if(mode==='Recommended'&&!pool.includes(envelope())&&!['studio','custom'].includes(d.env))pool=[envelope(),...pool.slice(0,7)]
  if(query.trim()&&mode==='Recommended')pool=envelopes.items
  if(groups[mode])pool=pool.filter(e=>groups[mode].split(' ').includes(e.id))
  pool=pool.filter(e=>(e.label+' '+e.tone).toLowerCase().includes(query.toLowerCase().trim()))
  const max=Math.max(1,Math.ceil(pool.length/8))
  page=Math.min(max-1,Math.max(page,0))
- el('tiles').innerHTML='<div class="gallery">'+pool.slice(page*8,page*8+8).map(e=>btn('env:'+e.id,glyph(e)+esc(e.name),envelope().id===e.id&&!['studio','custom'].includes(d.env)?'active':'')).join('')+'</div>'+
+ el('tiles').innerHTML='<div class="gallery">'+pool.slice(page*8,page*8+8).map(e=>btn('env:'+e.id,'<img src="'+e.src+'" alt="">'+esc(e.name),envelope().id===e.id&&!['studio','custom'].includes(d.env)?'active':'')).join('')+'</div>'+
  (max>1?'<div class="spread">'+(page?btn('prev','← Previous','link'):'<span></span>')+'<span>'+ (page+1)+' / '+max+'</span>'+(page<max-1?btn('more','Next →','link'):'<span></span>')+'</div>':'')+(!pool.length?'No matches. Try All or a different colour.':'')
 }
 const envName=()=>d.env==='custom'?'Fully personalised envelope':d.env==='studio'?'Studio’s choice':envelope().name
 function covers(){
- return group('<div class="row">'+['Recommended','All','Hindu','Muslim'].map(n=>pill('filter:'+n,n,mode===n)).join('')+'</div><input id="search" type="search" aria-label="Search envelopes" value="'+esc(query)+'" placeholder="Search by name or colour"><b>Selected · '+esc(envName())+'</b><div id="tiles" class="group"></div><div class="row">'+pill('studio','Let Churul choose',d.env==='studio')+pill('custom','Create my own',d.env==='custom')+'</div>'+
+ return group('<div class="row">'+['Recommended','All','Hindu','Muslim'].map(n=>pill('filter:'+n,n,mode===n)).join('')+'</div><input id="search" type="search" aria-label="Search envelopes" value="'+esc(query)+'" placeholder="Search by name or colour"><div class="spread envelopeTools"><b>Selected · '+esc(envName())+'</b>'+btn('explore','Explore all →','line')+'</div><div id="tiles" class="group"></div><div class="row">'+pill('studio','Let Churul choose',d.env==='studio')+pill('custom','Create my own',d.env==='custom')+'</div>'+
  (d.env==='custom'?area('custom','Describe your envelope','Colours, textures, monogram or motifs'):'')+(['studio','custom'].includes(d.env)?'<p class="hint">Placeholder shown. Final artwork and pricing need studio approval.</p>':''))
 }
 function personalise(){
@@ -174,7 +175,7 @@ function paint(target=part()){
  const [style]=current(),[a,b]=names(),nik=style==='nikah',env=envelope()
  const title=nik?lang('The Nikah of','നിക്കാഹ്'):lang('The wedding of','വിവാഹം')
  paper.className=style
- paper.innerHTML='<button id="env" class="envelope">'+glyph(env)+'<small>'+esc(envName())+'</small><span>'+lang('Tap to open','തുറക്കുക')+'</span></button>'+
+ paper.innerHTML='<button id="env" class="envelope">'+(['studio','custom'].includes(d.env)?glyph(env)+'<small>'+esc(envName())+'</small>':'<img class="chosenArt" src="'+env.src+'" alt="'+esc(env.name)+'">')+'<span>'+lang('Tap to open','തുറക്കുക')+'</span></button>'+
  '<div id="cover" class="page cover">'+mark()+'<small>'+title+'</small><div class="names '+(Math.max(a.length,b.length)>10?'long':'')+'">'+esc(a)+'<i>&amp;</i>'+esc(b)+'</div><div class="ornament">✦</div><div class="dates">'+esc(day(d.date)||lang('Save the date','വിവാഹ തീയതി'))+'<br>'+esc(d.city||current()[4])+'</div></div>'+
  '<div class="page story" id="story">'+(photo?'<img class="photo" alt="Your selected photo" src="'+photo+'">':mark())+esc(d.blessing)+'<small>'+esc(d.family||lang('Together with our families','ഞങ്ങളുടെ കുടുംബങ്ങളോടൊപ്പം'))+'</small>'+esc(join(d.reverse?[d.parentsB,d.parentsA]:[d.parentsA,d.parentsB],'\n'))+'<h2>'+esc(a)+' &amp; '+esc(b)+'</h2>'+esc(d.words||lang('With love, we invite you to celebrate with us.','ഞങ്ങളുടെ വിവാഹത്തിലേക്ക് നിങ്ങളെ സ്നേഹപൂർവം ക്ഷണിക്കുന്നു.'))+'<div>'+esc(d.tag)+'</div></div>'+
  '<div class="page events"><h2>'+lang('Celebrations','ആഘോഷങ്ങൾ')+'</h2>'+
@@ -310,6 +311,16 @@ form.onclick=e=>{
  case 'event':editing=+n;break
  case 'add':editing=d.events.length;d.events.push(newEvent(current()[6].find(name=>!d.events.some(e=>e.name===name))||'',d.date));break
  case 'remove':d.events.splice(editing,1);editing--;break
+ case 'explore':{
+  if(!save()){
+   el('error').textContent='Your browser couldn’t save the draft. Use the All filter here to keep your details.'
+   return
+  }
+  const design=current()[7]
+  history.replaceState(null,'','/create/?design='+design+'&step=envelope')
+  location.assign('/envelopes/?design='+design+'&from=builder')
+  return
+ }
  case 'filter':mode=n;page=0;query='';break
  case 'prev':page--;return gallery()
  case 'more':page++;return gallery()
@@ -471,7 +482,12 @@ el('start').onclick=e=>{
 }
 
 if(window.embedded){$('.brand').href='#';$('.brand').onclick=()=>switchRoute('start')}
-switchRoute('start')
+if(new URLSearchParams(location.search).get('step')==='envelope'){
+ d.step=2
+ switchRoute('edit')
+ save()
+ history.replaceState(null,'','/create/?design='+current()[7])
+}else switchRoute('start')
 Promise.allSettled(['photo','song'].map(async k=>{
  const f=await mediaStore(k)
  if(f&&!(k==='photo'?photo:song)){

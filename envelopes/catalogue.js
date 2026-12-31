@@ -8,7 +8,15 @@ const introPicker=(()=>{
  const slug=new URLSearchParams(location.search).get('design')
  const index=designPages.indexOf('/templates/'+slug+'/')
  const bar=$('.selection'),grid=$('#gallery'),box=$('#artBox')
- if(index>=0){
+ const backToBuilder=index>=0&&new URLSearchParams(location.search).get('from')==='builder'
+ const builderUrl='/create/?design='+encodeURIComponent(slug)+'&step=envelope'
+ if(backToBuilder){
+   const resume=bar.querySelector('a')
+   resume.removeAttribute('data-order')
+   resume.href=$('#return').href=builderUrl
+   resume.textContent='Back to builder →'
+   $('#return').textContent='← Back to builder'
+ }else if(index>=0){
    $('#return').href=designPages[index]
    $('#return').textContent='← Back to '+projects[index][1]
    bar.querySelector('a').dataset.order=index
@@ -66,7 +74,7 @@ const introPicker=(()=>{
    $('.artView img').src=item.src
    $('.artView img').alt=item.name
    $('#artName').textContent=item.label
-   $('#pickArt').textContent=item===envelopes.selected?'Selected ✓':'Select envelope'
+   $('#pickArt').textContent=backToBuilder?'Select & return to builder':item===envelopes.selected?'Selected ✓':'Select envelope'
    $('#prevArt').hidden=$('#nextArt').hidden=list.length<2
    if(!box.open)box.showModal()
  }
@@ -75,7 +83,7 @@ const introPicker=(()=>{
  $('#nextArt').onclick=()=>move(1)
  box.onkeydown=e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}
  $('.closeArt').onclick=()=>box.close()
- $('#pickArt').onclick=()=>{envelopes.select(current.id);box.close()}
+ $('#pickArt').onclick=()=>{envelopes.select(current.id);box.close();if(backToBuilder)location.replace(builderUrl)}
  grid.onclick=e=>{
    const b=e.target.closest('button')
    if(!b)return
