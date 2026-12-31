@@ -9,7 +9,7 @@
  const press=(buttons,index)=>buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===index)))
  const families=[['Mary','Wedding · Sadhya · Reception','We’ll join you for the wedding and lunch!'],['Thomas','Reception','Looking forward to the evening!']]
  const {celebrations:events,sum,n:total}=guestSample()
- const counts=[2,2,0],base=events.map((event,i)=>sum(row=>row.events.includes(event))-counts[i])
+ const base=events.map(event=>sum(row=>row.events.includes(event)))
  const cover=()=>envelopes.selected||envelopes.lookup('115')
  let inside=false,coverId=cover().id
  const setCaption=text=>one('.ft-caption').textContent=text
@@ -56,29 +56,46 @@
  }
  all('.ft-families button').forEach((b,i)=>b.onclick=()=>{family=i;chat()})
  one('.ft-bars').innerHTML=events.map(e=>`<div><span>${e}</span><div><i></i></div><b></b></div>`).join('')
- function draw(){
+ let reply,replyScroll=0
+ const expanded=document.createElement('dialog')
+ expanded.id='ft-expanded'
+ expanded.setAttribute('aria-label','Sample RSVP')
+ expanded.innerHTML='<button type="button" aria-label="Close expanded RSVP">×</button>'
+ root.append(expanded)
+ const enlarge=document.createElement('button')
+ enlarge.className='ft-enlarge'
+ enlarge.textContent='Expand form'
+ one('.ft-display').append(enlarge)
+ enlarge.onclick=()=>{
+   replyScroll=reply.scrollTop
+   expanded.append(reply)
+   expanded.showModal()
+   reply.scrollTop=replyScroll
+ }
+ expanded.querySelector('button').onclick=()=>expanded.close()
+ expanded.onclose=()=>{
+   replyScroll=reply.scrollTop
+   screen.replaceChildren(reply)
+   reply.scrollTop=replyScroll
+ }
+ function draw(counts,guests){
    all('.ft-bars>div').forEach((row,i)=>{
      const n=base[i]+counts[i]
      row.querySelector('b').textContent=n
-     row.querySelector('i').style.width=Math.min(100,n/total*100)+'%'
-     one('.ft-counts output[data-id="'+i+'"]').textContent=counts[i]
-     const buttons=rowButtons(i)
-     buttons[0].disabled=counts[i]===0;buttons[1].disabled=counts[i]===6
+     row.querySelector('i').style.width=n/(total+guests)*100+'%'
    })
  }
- const rowButtons=i=>all('.ft-counts>div')[i].querySelectorAll('button')
  function analytics(){
    setCaption('SAMPLE RSVP')
-   screen.innerHTML=`<div class="ft-rsvp"><div></div><b>Mary &amp; family</b><span>How many will attend?</span><div class="ft-counts">${events.map((e,i)=>`<div><b>${e}</b><button aria-label="Remove one ${e} guest">−</button><output data-id="${i}"></output><button aria-label="Add one ${e} guest">+</button></div>`).join('')}</div></div>`
-   const [a,b]=values()
-   const heading=one('.ft-rsvp>div:first-child')
-   heading.textContent=a+' & '+b
-   if(a.length+b.length>15)heading.style.font='500 7cqw EB,Malayalam'
-   events.forEach((_,i)=>rowButtons(i).forEach((b,j)=>b.onclick=()=>{counts[i]+=j?1:-1;draw()}))
-   draw()
+   if(!reply)reply=makePhoneReply(draw)
+   const [a,b,venue]=values()
+   reply.querySelector('#ft-rsvpIntro p').textContent=a+' & '+b+' · 18 January 2027 · '+venue
+   screen.replaceChildren(reply)
+   reply.scrollTop=replyScroll
  }
  function change(i){
    if(i===step)return
+   if(reply?.isConnected)replyScroll=reply.scrollTop
    step=i;root.dataset.step=i
    press(tabs,i);panels.forEach((p,j)=>p.hidden=i!==j)
    if(!reduce.matches)screen.animate([{opacity:.4,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320})
@@ -87,6 +104,7 @@
  const offset=()=>parseFloat(getComputedStyle(stage).top)||0
  const distance=()=>Math.max(0,track.offsetHeight-stage.offsetHeight)
  function follow(){
+   if(expanded.open)return
    const d=distance(),top=track.getBoundingClientRect().top
    if(d>1)change(Math.max(0,Math.min(tabs.length-1,Math.floor((offset()-top)*tabs.length/d))))
  }
@@ -103,7 +121,7 @@
  let queued=false
  function update(){
    if(!nearby||queued)return
-   if(document.activeElement?.matches('#features input') && window.visualViewport?.height < window.innerHeight*.8)return
+   if(document.activeElement?.matches('#features input,#features textarea') && window.visualViewport?.height < window.innerHeight*.8)return
    queued=true;requestAnimationFrame(()=>{follow();queued=false})
  }
  addEventListener('scroll',update,{passive:true});addEventListener('resize',update)

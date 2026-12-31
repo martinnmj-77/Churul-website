@@ -66,9 +66,9 @@ function draft(){
 }
 function clearPreview(){try{localStorage.removeItem('churul-preview');localStorage.removeItem('wedding-preview')}catch{}saved=null;modal.close()}
 
-;(()=>{
-if(!$('#rsvp'))return
-const form=$('#rsvp form'), review=$('#review'), attending=$('#attending'), boxes=[];
+function bindDemoReply(container,onCounts){
+const $=sel=>container.querySelector(onCounts?'#ft-'+sel.slice(1):sel)
+const form=container.querySelector('form'), review=$('#review'), attending=$('#attending'), boxes=[];
 const confirmReply=$('#confirmReply'),edit=$('#edit'),feedback=$('#feedback'),withdraw=$('#withdraw');
 const fields=form.elements, size=fields.count, contact=fields.contact
 const rows=['Wedding','Sadhya','Reception'].map(name=>{
@@ -98,6 +98,7 @@ function sync(){
  }
  if(size.validity.valid && total>=1 && total<=99)previous=total
  boxes[0].setCustomValidity(!yes||boxes.some(b=>b.checked)?'':'Choose at least one celebration.')
+ if(onCounts)onCounts(rows.map(({box,count})=>yes&&box.checked&&count.validity.valid&&size.validity.valid?count.valueAsNumber:0),yes&&size.validity.valid?total:0)
  const c=contact.value.trim()
  contact.setCustomValidity(!contact.value||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)||/^\+?\d{7,15}$/.test(c.replace(/[ ()-]/g,''))?'':'Enter a phone number or email address.')
 }
@@ -108,7 +109,8 @@ function showReview(on){
  review.hidden=!on
  const target=on?review:fields.guest
  target.focus({preventScroll:true})
- $('#reply').scrollIntoView({block:'nearest'})
+ if(onCounts)container.scrollTop=0
+ else container.scrollIntoView({block:'nearest'})
 }
 function state(title,status,action,canWithdraw=false){
  $('#replyTitle').textContent=title
@@ -146,13 +148,30 @@ function reset(){
  $('#replyText').textContent=''
  showReview(false)
 }
-$('#resetReply').onclick=reset
+if(!onCounts)document.getElementById('resetReply').onclick=reset
+else container.querySelector('.ft-clear').onclick=reset
 withdraw.onclick=()=>{
  state('Withdraw RSVP?','This will clear your sample reply.','Withdraw RSVP')
  edit.textContent='Keep RSVP'
  edit.onclick=confirmed
  confirmReply.onclick=reset
 }
+}
+const makePhoneReply=(()=>{
+ const original=document.querySelector('#rsvp #reply')
+ if(!original)return
+ const sample=original.cloneNode(true)
+ bindDemoReply(original)
+ return onCounts=>{
+   const copy=sample.cloneNode(true)
+   copy.removeAttribute('id')
+   copy.className='ft-form'
+   copy.querySelector('[name=contact]').placeholder='Phone or email'
+   copy.querySelectorAll('[id]').forEach(el=>el.id='ft-'+el.id)
+   copy.insertAdjacentHTML('beforeend','<button type="button" class="ft-clear">Reset demo</button>')
+   bindDemoReply(copy,onCounts)
+   return copy
+ }
 })()
 
 ;(()=>{
