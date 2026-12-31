@@ -255,3 +255,24 @@ body[data-route=start] main{padding-top:32px}
 .attachment img,.attachment b{width:100%;height:145px;object-fit:contain;border-radius:10px;background:#09122114;display:grid;place-items:center}
 #chatCallback{text-align:center}
 #uploadState:empty{display:none}
+
+.callbackSuccess{text-align:center;padding:16px 0 24px}
+.callbackSuccess h2{margin:20px auto 10px;font-size:clamp(26px,6vw,34px);line-height:1.12;text-wrap:balance}
+.callbackSuccess p{max-width:34ch;margin:0 auto 16px;text-wrap:balance}
+.callbackSuccess small{color:var(--gold);letter-spacing:.09em}
+.callbackIcon{display:grid;place-items:center;width:86px;height:86px;margin:auto;border-radius:50%;color:var(--gold);background:linear-gradient(135deg,#eabc5e22,#eabc5e04);border:1px solid #daaf6366;box-shadow:0 0 32px #dfb75e19,inset 0 1px 2px #fff3}
+.callbackIcon svg{width:46px;fill:none;stroke:currentColor;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
+.callbackSuccess + #chatCallback{display:flex;width:100%;padding:14px;font-size:14px}
+@media(prefers-reduced-motion:no-preference){
+ .callbackIcon{animation:successPop .48s cubic-bezier(.2,.8,.3,1.4)}
+ .drawTick{stroke-dasharray:1;animation:drawSaved .52s .18s ease-out both;stroke-width:3.8}
+ .ringPhone{transform-origin:center;animation:phoneRing .58s ease-in-out 2}
+ .waves{animation:callWaves .58s ease-out 2}
+}
+@keyframes successPop{from{transform:scale(.68);opacity:0}}
+@keyframes drawSaved{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes phoneRing{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-11deg)}40%,80%{transform:rotate(10deg)}}
+@keyframes callWaves{0%{opacity:0;transform:translate(-3px,3px)}75%,100%{opacity:1;transform:translate(0,0)}}
+.callbackSuccess p{min-height:3.3em;display:grid;align-items:center}
+@media(max-width:540px){.callbackSuccess p{min-height:4.95em}}
+@media(max-width:360px){.callbackSuccess h2{min-height:2.3em;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:.2em}}

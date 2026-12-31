@@ -494,9 +494,24 @@ ${esc(info.email)}${info.notes?'\n'+esc(info.notes):''}</div>
  <div id="callbackResult" class="group" aria-live="polite"></div>
  <a class="line" id="chatCallback" target="_blank" rel="noopener noreferrer">Open Churul on WhatsApp →</a>`)
  const result=el('callbackResult'),chat=el('chatCallback')
- const done=()=>{
-   result.innerHTML='<b>Request saved · '+ref+'</b><p>Your invitation and contact details are with Churul. We’ll call you back. You don’t need to resend the files.</p>'
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const done=(animate=false)=>{
+   const tick='<path class="drawTick" pathLength="1" d="m12 24 8 8 16-17"/>'
+   const phone='<g class="ringPhone"><path d="M12 9 7 12c-3 3 1 13 9 21s18 11 21 8l3-5q1-2-1-3l-8-4q-2-1-3 1l-2 3q-7-3-11-11l3-2q2-1 1-3l-4-7q-1-2-3-1Z"/></g><path class="waves" d="M26 14q7 1 8 8M26 7q14 1 15 15"/>'
+   el('inner').replaceChildren(result,chat)
+   result.className='callbackSuccess'
+   result.innerHTML='<div class="callbackIcon" aria-hidden="true"><svg viewBox="0 0 48 48">'+tick+'</svg></div><h2>Saved</h2><p>Your invitation and contact details are saved.</p><small>Reference · '+ref+'</small>'
+   modal.scrollTop=0
+   const reach=()=>{
+     if(!modal.open||!result.isConnected)return
+     result.querySelector('svg').innerHTML=phone
+     result.querySelector('h2').innerHTML='We’ll <em>reach out</em> to you'
+     result.querySelector('p').textContent='Request saved. We’ll call you at '+number+'.'
+   }
+   if(animate&&!reduced)setTimeout(reach,1450)
+   else reach()
    chat.onclick=null
+   chat.className='gold'
    chat.href=wa('Hi Churul! I’ve saved my callback request '+ref+'.')
  }
  if(job.saved)return done()
@@ -520,7 +535,13 @@ ${esc(info.email)}${info.notes?'\n'+esc(info.notes):''}</div>
  chat.onclick=async e=>{
    e.preventDefault()
    await button.onclick()
-   if(job.saved)location.assign(chat.href)
+   if(!job.saved)return
+   const timer=setTimeout(()=>{
+     if(modal.open&&chat.isConnected)location.assign(chat.href)
+   },reduced?1500:3600)
+   const cancel=()=>clearTimeout(timer)
+   modal.addEventListener('close',cancel,{once:true})
+   chat.addEventListener('click',cancel,{once:true})
  }
  button.onclick=async()=>{
    if(button.disabled)return
@@ -542,7 +563,7 @@ ${esc(info.email)}${info.notes?'\n'+esc(info.notes):''}</div>
        const r=await fetch(config.url+'/rest/v1/rpc/churul_callback',{method:'POST',headers:{apikey:config.key,'Content-Type':'application/json'},body:JSON.stringify({rid:job.id,info,position_index:job.next,payload}),signal:AbortSignal.timeout(90000)})
        if(!r.ok)throw Error()
        const status=await r.json()
-       if(status==='saved'){job.saved=true;done();return}
+       if(status==='saved'){job.saved=true;done(true);return}
        if(status!=='pending'||job.next===files.length-1)throw Error()
      }
    }catch{
